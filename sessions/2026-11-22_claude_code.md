@@ -512,3 +512,25 @@ The log will need redacting every time it's updated, so I'll make that step a sc
 
 ## Claude: 2026-11-22 22:48:37
 The leak check worked as intended: it found an unredacted title left in the newer messages and stopped. The no-argument test hung waiting on stdin, because the tool environment isn't a terminal, so I'll stop it.
+
+## Claude: 2026-11-22 22:49:20
+The scan of everything staged found no phone number, address, or the title. I'll add the tool to the README structure, then commit and push.
+
+## Claude: 2026-11-22 22:49:35
+職務経歴書へのリンク追加と対話ログの更新を、push しました（`1edb700`）。
+
+## やったこと
+- **職務経歴書**: 自己PRの最後に「私がどんな人間かを知っていただくには、私の note 記事（https://note.com/kisaburo_y ）をご覧になるのがいちばん早いと思います」を足しました。
+- **対話ログ**: このやり取りの依頼の発言までを含めて作り直しました。ただ、ログを作ったのはこの返答を書く前なので、この最後の返答は入っていません。次に更新するときに入ります。
+- **ログを公開用に整えるツール**（`tools/session_sanitize.sh`）: ログを更新するたびに手で伏せていると漏れるので、手順をスクリプトにしました。電話番号などが残っていると、失敗して止まります。今回もこれで「経営者」の残りを1件見つけて、直しました。
+
+## 途中で見つけた問題
+最初に書いたツールには、伏せるための元の電話番号と番地がそのまま入っていました。コミットする前に気づいたので、伏せる規則は git 管理外の `tools/_redaction_rules.tsv` に移しました。リポジトリには、架空の値を入れた雛形だけを入れています。コミットする内容の差分を検査し、電話番号・番地・「経営者」が1件も無いことを確かめてから push しました。
+
+次にログを更新するときは、次のコマンドを実行します。
+```
+claude_session_to_markdown.sh 614fe007-45e9-45c8-a29d-4dfae15deb2f | tools/session_sanitize.sh > sessions/2026-11-22_claude_code.md
+```
+
+## 私： 2026-11-22 23:20:44
+今日はここまでにします。
