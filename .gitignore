@@ -1,0 +1,9 @@
+# 二次情報(生成物・ログ・キャッシュ)は先頭に _ を付ける
+_*
+# 機密情報
+.env
+.env.*
+!.env.template
+!.env.*.template
+# 応募管理は公開しない（応募先・現職から見えるため）
+shikan/applications.tsv
