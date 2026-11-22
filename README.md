@@ -14,6 +14,7 @@ profile/career.md        SSoT: 経歴・スキル・自己PR（両方の道で�
 benriya/concept.md       自営の構想（確定事項・未決事項）
 benriya/sources/         構想の一次資料（対話ログなど）
 shikan/conditions.md     仕官の条件と応募経路
+shikan/shokumu_keirekisho.md  職務経歴書（汎用版。profile/career.md から作る）
 shikan/applications.tsv  応募管理
 timeline.md              期日と段取り（雇用保険と開業の順番）
 ```
