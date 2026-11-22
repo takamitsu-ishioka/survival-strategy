@@ -1,7 +1,7 @@
-# Claude Code との対話ログ（2026-11-22）
+# Claude Code との対話ログ
 
-このリポジトリを作ったセッションの記録。`~/bin/claude/claude_session_to_markdown.sh` で変換した。  
-公開用に、電話番号・番地・面接相手を特定できる表現を伏せ、ログイン切れの表示と内部タグを削った。  
+このリポジトリを作ったセッションの記録。`~/bin/claude/claude_session_to_markdown.sh` で変換し、`tools/session_sanitize.sh` で公開用に整えた。  
+電話番号・番地・面接相手を特定できる表現を伏せ、ログイン切れの表示と内部タグを削った。  
 ツールの実行結果は含まない（発言のみ）。  
 
 ## 私： 2026-11-22 20:06:02
@@ -479,3 +479,36 @@ https://github.com/takamitsu-ishioka/cyber-benriya/blob/main/shikan/shokumu_keir
 OK。
 名前は伏せる。
 自己紹介に、note記事群へのリンクを追加。
+
+## Claude: 2026-11-22 21:53:10
+ツールの出力は含まれておらず、対話の本文だけが出力されました。公開前に全文を確認します。
+
+## Claude: 2026-11-22 21:54:19
+(a)(b)(c) と note へのリンクを追加して、push しました（`a24d0c0`）。
+
+https://github.com/takamitsu-ishioka/cyber-benriya
+
+## 追加したもの
+- **自己紹介**（README の冒頭）: 「私がどんな人間かを知っていただくには、私の note 記事をご覧になるのがいちばん早いと思います」という一文を入れました。続けて、note の記事一覧、X、職務経歴書、starship.jp へのリンクを並べています。
+- **「このリポジトリは AI との対話で作った」**（README）: 人間が決めたこと、AI がしたこと、人間が直したことを表にしました。下に、ChatGPT の構想ログと Claude Code の構築ログへのリンクを付けています。
+- **Claude Code の対話ログ**（`sessions/2026-11-22_claude_code.md`）: 公開用に次のところを直しています。
+  - 電話番号と番地を伏せた
+  - 面接相手の肩書きを「経営者」に置き換えた
+  - ログイン切れの表示と内部タグを削った
+  - 秘密情報やツールの実行結果は、元から入っていなかった
+- **面接のエピソード**（`profile/career.md`）: 「ある会社の採用面接で、経営者から……と言われ、採用された」と、社名も人物も伏せて書きました。
+
+## 注意点
+- 公開した対話ログは、前回の発言（21:52）までです。このやり取りも残すなら、同じ手順で作り直します。
+- 職歴8に社名を載せているので、「採用された」と書くと、読む人によっては現職の話だと推測できます。気になる場合は「採用された」を削ります。
+- note へのリンクは README に入れました。職務経歴書の自己PRにも入れるかどうか、決めてください。
+
+## 私： 2026-11-22 22:46:06
+このやりとりも残す
+職務経歴書にもnoteへのリンクを追加して
+
+## Claude: 2026-11-22 22:46:23
+The log will need redacting every time it's updated, so I'll make that step a script in the repo. That way the same rules apply each time.
+
+## Claude: 2026-11-22 22:48:37
+The leak check worked as intended: it found an unredacted title left in the newer messages and stopped. The no-argument test hung waiting on stdin, because the tool environment isn't a terminal, so I'll stop it.

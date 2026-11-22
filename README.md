@@ -44,6 +44,7 @@ shikan/shokumu_keirekisho.md  職務経歴書（汎用版。profile/career.md �
 shikan/applications.tsv  応募管理
 timeline.md              期日と段取り（雇用保険と開業の順番）
 sessions/                AI（Claude Code）との対話ログ
+tools/session_sanitize.sh  対話ログを公開用に整える（伏せる規則は tools/_redaction_rules.tsv、git 管理外）
 ```
 
 ## 公開範囲
