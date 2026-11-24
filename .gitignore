@@ -1,0 +1,8 @@
+# 二次情報(生成物・ログ・キャッシュ)は先頭に _ を付ける
+_*
+__pycache__/
+# 機密情報
+.env
+.env.*
+!.env.template
+!.env.*.template
