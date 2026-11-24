@@ -1,0 +1,53 @@
+# jobs — 2027-04 以降の収入源の確保
+
+## 目的
+
+現契約（雇用）が 2027-03-31 に終わる。それまでに次の 2 本を並行して進め、どちらが先に決まっても、両方決まっても困らないようにする。  
+
+1. **サイバー便利屋**（自営）→ [benriya/](benriya/)  
+2. **仕官**（就職・業務委託）→ [shikan/](shikan/)  
+
+## 自己紹介
+
+石岡隆光（筆名: 山田喜三郎）。40 年あまり、ソフトウェアの設計と実装を続けてきたプログラマーです。  
+私がどんな人間かを知っていただくには、私の note 記事をご覧になるのがいちばん早いと思います。  
+
+- note（記事一覧）: https://note.com/kisaburo_y  
+- X (Twitter): https://twitter.com/kisaburo_y  
+- 職務経歴書: [shikan/shokumu_keirekisho.md](shikan/shokumu_keirekisho.md)  
+- 履歴書ページ: https://starship.jp/  
+
+## このリポジトリは AI との対話で作った
+
+構想は ChatGPT と、リポジトリの構築は Claude Code（AI コーディングエージェント）と、対話しながら作りました。  
+**決めるのは人間、手を動かすのは AI、AI の出力を直すのは人間**、という分担です。  
+
+| 誰が | 何をしたか（2026-11-22） |
+|---|---|
+| 人間 | 目的を決めた（自営と仕官の並行）。見せ方を「憑き物落とし」から「何でも相談できるところ」に変えた。屋号・公開範囲・リポジトリ名を決めた |
+| AI | 構想の対話ログ（2,895 行）を読んで要点を整理し、経歴を構造化し、職務経歴書の下書きを作った。求職の資料をホームの公開リポジトリに入れる前に止め、公開範囲の確認を求めた |
+| 人間 | AI が書いた職務経歴書を直した。伝わりにくい例を削り、現職の業務内容と出社の目的を書き足した |
+
+対話の全文:  
+
+- 構想: [benriya/sources/2026-11-22_chatgpt_session_log.md](benriya/sources/2026-11-22_chatgpt_session_log.md)  
+- 構築: [sessions/2026-11-22_claude_code.md](sessions/2026-11-22_claude_code.md)（電話番号・番地・面接相手を伏せている）  
+
+## 構造
+
+```
+profile/career.md        SSoT: 経歴・スキル・自己PR（両方の道で共有）
+benriya/concept.md       自営の構想（確定事項・未決事項）
+benriya/sources/         構想の一次資料（対話ログなど）
+shikan/conditions.md     仕官の条件と応募経路
+shikan/shokumu_keirekisho.md  職務経歴書（汎用版。profile/career.md から作る）
+shikan/applications.tsv  応募管理
+timeline.md              期日と段取り（雇用保険と開業の順番）
+sessions/                AI（Claude Code）との対話ログ
+tools/session_sanitize.sh  対話ログを公開用に整える（伏せる規則は tools/_redaction_rules.tsv、git 管理外）
+```
+
+## 公開範囲
+
+**公開**。このリポジトリそのものを「巨大な自己紹介」にする。  
+ホームのリポジトリ（home-ide-developer）とは別のリポジトリとして管理し、そちらからは `.gitignore` で除外している。  
