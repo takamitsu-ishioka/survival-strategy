@@ -66,3 +66,6 @@
 {"ts": "2026-12-03", "op": "status", "id": "llint-isa-prop", "status": "chosen", "reason": "apt の文書で、本当の飛躍（w5→w4 の経路なし）と足りない前提（管理者権限）を、根拠付きで指摘できた"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-verb-synonym", "parent": "llint-2layer-synonym", "title": "残る課題: 動詞の言い換え（入れる ≒ インストールする）", "note": "「X は Y だ」は名詞向き。述語が一致しないので一致度が 0.4 にとどまる"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-2layer-synonym", "status": "done", "reason": "名詞の言い換えは命題で埋まった。動詞は子の課題に残す"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-embed", "parent": "llint-verb-synonym", "title": "埋め込みベクトルで語・命題の近さを測る（手元の多言語 MiniLM、ONNX）", "note": "Anthropic には埋め込みモデルが無い。PC は 7.9GB 中 81% 使用・GPU なしのため、小さいモデルを手元で。ピーク 685MB"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-embed-probe", "parent": "llint-embed", "title": "測定: 入れる/インストールする 0.61、文脈付き 0.85、apt/パッケージマネージャー 0.75、apt/コンテナ 0.43、起きる/起きない 0.45、ません/ない 0.99", "note": "予想に反して否定は離れた（0.45）。ただし誤一致の apt/コンテナ（0.43）と同じ程度で、しきい値で分けるのは危うい"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-embed-probe", "status": "done", "reason": "言い換えは拾える。否定は木から厳密に取る方針を保つ"}
