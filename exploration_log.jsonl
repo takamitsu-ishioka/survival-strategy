@@ -1,0 +1,36 @@
+{"ts": "2026-12-02", "op": "add", "id": "root", "parent": null, "title": "生存戦略: 2027-04 以降も自分の力で食べていく"}
+{"ts": "2026-12-02", "op": "add", "id": "s1", "parent": "root", "title": "仕官（就職・業務委託・顧問）"}
+{"ts": "2026-12-02", "op": "add", "id": "s2", "parent": "root", "title": "サイバー便利屋"}
+{"ts": "2026-12-02", "op": "add", "id": "s3", "parent": "root", "title": "技術・哲学コンサルティング"}
+{"ts": "2026-12-02", "op": "add", "id": "s4", "parent": "root", "title": "山田Ghost と Ghost 導入サービス"}
+{"ts": "2026-12-02", "op": "add", "id": "s5", "parent": "root", "title": "その他の収益源"}
+{"ts": "2026-12-02", "op": "add", "id": "sales", "parent": "root", "title": "営業: 店番と御用聞き"}
+{"ts": "2026-12-02", "op": "add", "id": "command", "parent": "root", "title": "司令塔のあり方"}
+{"ts": "2026-12-02", "op": "add", "id": "command-ghost", "parent": "command", "title": "司令塔を Ghost に任せる"}
+{"ts": "2026-12-02", "op": "status", "id": "command-ghost", "status": "abandoned", "reason": "参謀総長をヒトが務める形に修正した"}
+{"ts": "2026-12-02", "op": "add", "id": "command-collective", "parent": "command", "title": "司令塔は、ヒトと Ghost たちの集団指導体制。参謀総長はヒト"}
+{"ts": "2026-12-02", "op": "status", "id": "command-collective", "status": "chosen", "reason": "最終決定権を持つことと、司令塔の仕事を独占することは別"}
+{"ts": "2026-12-03", "op": "add", "id": "log-format", "parent": "command", "title": "探索ログの SSoT の形式"}
+{"ts": "2026-12-03", "op": "add", "id": "log-nested-json", "parent": "log-format", "title": "入れ子の JSON"}
+{"ts": "2026-12-03", "op": "status", "id": "log-nested-json", "status": "abandoned", "reason": "追記で途中に差し込む必要があり、git の差分が読みにくい"}
+{"ts": "2026-12-03", "op": "add", "id": "log-sexpr", "parent": "log-format", "title": "S 式"}
+{"ts": "2026-12-03", "op": "status", "id": "log-sexpr", "status": "abandoned", "reason": "木には自然だが、自前のパーサーが要る。手編集より追記とバックトラックが中心なので合わない"}
+{"ts": "2026-12-03", "op": "add", "id": "log-jsonl", "parent": "log-format", "title": "JSON Lines（1 行 1 イベント、親 ID 方式）。README はそこから描き出す"}
+{"ts": "2026-12-03", "op": "status", "id": "log-jsonl", "status": "chosen", "reason": "追記が 1 行、差分が 1 行、バックトラックも出来事として残る。LLint の保存形式とも揃う"}
+{"ts": "2026-12-03", "op": "add", "id": "llint", "parent": "s4", "title": "論理 IDE 構想の PoC（LLint）", "note": "記事 §8 の比較（LLM 単体 vs LLint）を DJC として行う。.wm（署名付き世界モデル）と --check を Ghost の「軍師」の中身にする", "link": "https://zenn.dev/kisaburo_y/articles/e5834adf138646"}
+{"ts": "2026-12-03", "op": "status", "id": "llint", "status": "chosen", "reason": "Ghost 導入サービスの差別化と、店番（動く PoC の公開）を兼ねる"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-full", "parent": "llint", "title": "構想の全体（命題レベル・アテンション、ビームサーチ、GUI、.wm の diff/merge）"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-full", "status": "abandoned", "reason": "研究規模。今は採らない（最小構成の結果を見て戻れる）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-min", "parent": "llint", "title": "最小構成: --parse（LLM）・--edit（CUI、人間）・--check（従来アルゴリズム）、保存は JSON Lines"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-min", "status": "chosen", "reason": "検査と精錬が同じ道具の上で循環する最小単位"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-domain", "parent": "llint", "title": "対象領域: ソフトウェアの導入手順"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-domain", "status": "chosen", "reason": "記事 §8 の提案どおり、小さく比較しやすい領域から"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-wm", "parent": "llint", "title": "最初の .wm: CLAUDE.md から命題を抽出する"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-wm", "status": "chosen", "reason": "自分自身を最初の顧客にする"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-priority", "parent": "llint", "title": "優先順位: 収入源の確保と、山田Ghost の軍師・秘書機能より後"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-priority", "status": "chosen", "reason": "期日のある収入源を先にする"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-timebox", "parent": "llint", "title": "時間の上限を決め、超えたら止める"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-timebox", "status": "abandoned", "reason": "自律探索モードなら人間の負担は分岐の選択とバックトラックの判断だけなので、期限の意味が薄い"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-autonomous", "parent": "llint", "title": "上限なし。自律探索モードで進める"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-autonomous", "status": "chosen", "reason": "AI が自律的に進め、人間は分岐の選択とバックトラックの判断だけを行う"}
+{"ts": "2026-12-03", "op": "status", "id": "log-format", "status": "done", "reason": "JSON Lines に決めた"}

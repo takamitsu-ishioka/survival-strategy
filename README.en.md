@@ -99,8 +99,11 @@ The command post is a collective leadership made up of a human and multiple Ghos
   - [concept.md](yamada_ghost/concept.md): Concept (decided and undecided matters)
   - [sources/](yamada_ghost/sources/): Primary sources for the concept (conversation logs with ChatGPT)
 - [service_menu.tsv](service_menu.tsv): List of services and prices. Columns: income source (numbered as in §3), service, price, status
+- [exploration_log.jsonl](exploration_log.jsonl): SSoT of the exploration log (one event per line, parent-ID style). §8 is rendered from it
 - [tools/](tools/)
   - [chatgpt_share_export.sh](tools/chatgpt_share_export.sh): Extract a conversation as Markdown from a ChatGPT share link
+  - [exploration_log_render.sh](tools/exploration_log_render.sh): Render the exploration log as a tree (md) or a list (tsv)
+  - [markdown_section_replace.sh](tools/markdown_section_replace.sh): Replace only the part of a Markdown file enclosed in markers
 
 ## 7. Scope of Publication
 
@@ -112,3 +115,50 @@ The command post is a collective leadership made up of a human and multiple Ghos
      - Generated files
   2. Application tracking (`jobs/shikan/applications.tsv`)
 - It is managed separately from the home repository (home-ide-developer)
+
+## 8. Exploration Log
+
+A record of branches, choices, abandonments, and backtracks. Abandoned branches are kept.  
+The tree below is rendered from [exploration_log.jsonl](exploration_log.jsonl) with the following command and is not edited by hand. Node titles are in Japanese.  
+
+`tools/exploration_log_render.sh md < exploration_log.jsonl | tools/markdown_section_replace.sh README.en.md exploration_log`
+
+<!-- exploration_log:begin -->
+- **生存戦略: 2027-04 以降も自分の力で食べていく**（探索中）
+  - **仕官（就職・業務委託・顧問）**（探索中）
+  - **サイバー便利屋**（探索中）
+  - **技術・哲学コンサルティング**（探索中）
+  - **山田Ghost と Ghost 導入サービス**（探索中）
+    - **論理 IDE 構想の PoC（LLint）**（採用） → [参照](https://zenn.dev/kisaburo_y/articles/e5834adf138646)
+      - 記事 §8 の比較（LLM 単体 vs LLint）を DJC として行う。.wm（署名付き世界モデル）と --check を Ghost の「軍師」の中身にする
+      - 2026-12-03 採用: Ghost 導入サービスの差別化と、店番（動く PoC の公開）を兼ねる
+      - **構想の全体（命題レベル・アテンション、ビームサーチ、GUI、.wm の diff/merge）**（棄却）
+        - 2026-12-03 棄却: 研究規模。今は採らない（最小構成の結果を見て戻れる）
+      - **最小構成: --parse（LLM）・--edit（CUI、人間）・--check（従来アルゴリズム）、保存は JSON Lines**（採用）
+        - 2026-12-03 採用: 検査と精錬が同じ道具の上で循環する最小単位
+      - **対象領域: ソフトウェアの導入手順**（採用）
+        - 2026-12-03 採用: 記事 §8 の提案どおり、小さく比較しやすい領域から
+      - **最初の .wm: CLAUDE.md から命題を抽出する**（採用）
+        - 2026-12-03 採用: 自分自身を最初の顧客にする
+      - **優先順位: 収入源の確保と、山田Ghost の軍師・秘書機能より後**（採用）
+        - 2026-12-03 採用: 期日のある収入源を先にする
+      - **時間の上限を決め、超えたら止める**（棄却）
+        - 2026-12-03 棄却: 自律探索モードなら人間の負担は分岐の選択とバックトラックの判断だけなので、期限の意味が薄い
+      - **上限なし。自律探索モードで進める**（採用）
+        - 2026-12-03 採用: AI が自律的に進め、人間は分岐の選択とバックトラックの判断だけを行う
+  - **その他の収益源**（探索中）
+  - **営業: 店番と御用聞き**（探索中）
+  - **司令塔のあり方**（探索中）
+    - **司令塔を Ghost に任せる**（棄却）
+      - 2026-12-02 棄却: 参謀総長をヒトが務める形に修正した
+    - **司令塔は、ヒトと Ghost たちの集団指導体制。参謀総長はヒト**（採用）
+      - 2026-12-02 採用: 最終決定権を持つことと、司令塔の仕事を独占することは別
+    - **探索ログの SSoT の形式**（完了）
+      - 2026-12-03 完了: JSON Lines に決めた
+      - **入れ子の JSON**（棄却）
+        - 2026-12-03 棄却: 追記で途中に差し込む必要があり、git の差分が読みにくい
+      - **S 式**（棄却）
+        - 2026-12-03 棄却: 木には自然だが、自前のパーサーが要る。手編集より追記とバックトラックが中心なので合わない
+      - **JSON Lines（1 行 1 イベント、親 ID 方式）。README はそこから描き出す**（採用）
+        - 2026-12-03 採用: 追記が 1 行、差分が 1 行、バックトラックも出来事として残る。LLint の保存形式とも揃う
+<!-- exploration_log:end -->
