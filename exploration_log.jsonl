@@ -80,3 +80,5 @@
 {"ts": "2026-12-03", "op": "status", "id": "llint-ex082-chunk", "status": "chosen", "reason": "56 命題・8 関係に分けられた"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-ex082-result", "parent": "llint-ex082", "title": "結果: 指摘の多くは LLM の構造の誤り（主従の向きの取り違え）と、前提だけの .wm による「検査できない」", "note": "tree は 4 命題しか一致せず、embed（0.6）は同じ話題の文が 0.6〜0.7 で誤一致。表に無い接続表現 11 種"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-premise-rule", "parent": "llint-ex082", "title": "分岐点: 「結論が前提から導けるか、前提以外に何を使ったか」を見る規則を足すか"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-table-output", "parent": "llint-ex082-chunk", "title": "LLM は表で答え、Python が括弧を組む（ヒトの提案: 手順は決定論、判断は非決定論）", "note": "LLM は clause/phrase/conn/skip の表を返す。表の語をつなぐと本文に一致することを Python が検査し、落ちたら誤りを添えて再試行", "link": "https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_text_tree.py"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-table-output", "status": "chosen", "reason": "ffmpeg は従来と同じ 2 件の指摘。記事 082 は 11 段落すべて通過（71 命題）。S 式版で起きていた本文に無い語の追加を検査で拒否できる"}
