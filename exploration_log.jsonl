@@ -60,3 +60,9 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-2layer-synonym", "parent": "llint-2layer", "title": "残る課題: 言い換え（apt ≒ パッケージマネージャー）", "note": "tree では誤一致しない代わりに「検査できない」になる。別名の精錬か LLM 判定で埋める"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-2layer-cleft", "parent": "llint-2layer", "title": "残る課題: 分裂文（「〜のは〜ことです」）は述語が「です」になり一致しない"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-parser-djc", "parent": "llint-2layer", "title": "LLM の S 式と構文解析器（GiNZA 等）の結果を比べる（DJC）", "note": "構文解析器は大きなモデルの導入が要る"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-alias-category", "parent": "llint-2layer-synonym", "title": "「別名」という特別な種類を .wm に作る"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-alias-category", "status": "abandoned", "reason": "ユーザー判断: カテゴリではなく「aptはパッケージマネージャーだ」という命題を作る（カテゴリは段差）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-isa-prop", "parent": "llint-2layer-synonym", "title": "命題「X は Y だ」から、語の置き換えを推論規則として導く", "note": "形が合えば必ず置き換え、使った命題を指摘に残す（1 語・1 段）"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-isa-prop", "status": "chosen", "reason": "apt の文書で、本当の飛躍（w5→w4 の経路なし）と足りない前提（管理者権限）を、根拠付きで指摘できた"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-verb-synonym", "parent": "llint-2layer-synonym", "title": "残る課題: 動詞の言い換え（入れる ≒ インストールする）", "note": "「X は Y だ」は名詞向き。述語が一致しないので一致度が 0.4 にとどまる"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-2layer-synonym", "status": "done", "reason": "名詞の言い換えは命題で埋まった。動詞は子の課題に残す"}
