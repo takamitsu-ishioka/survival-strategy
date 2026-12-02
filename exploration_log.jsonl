@@ -73,3 +73,5 @@
 {"ts": "2026-12-03", "op": "status", "id": "llint-embed-matcher", "status": "chosen", "reason": "命題 w10 が無くても apt の飛躍と足りない前提を指摘できた（0.74）。w10 があると 0.87 に上がる。否定の歯止めは「依存する」と「依存しない」（埋め込み 0.79）の誤一致を防いだ"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-verb-synonym", "status": "done", "reason": "embed で解決"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-modality", "parent": "llint-embed-matcher", "title": "残る課題: 様相（「起きる」と「起きることがある」が 0.98）を厳密に分けるか"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-repo", "parent": "llint", "title": "PoC のリポジトリを公開（public）", "note": "コード・例・照合結果の再現手順", "link": "https://github.com/takamitsu-ishioka/llint"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-repo", "status": "done", "reason": "ユーザー判断で public 公開"}
