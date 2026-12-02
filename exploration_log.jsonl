@@ -75,3 +75,8 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-modality", "parent": "llint-embed-matcher", "title": "残る課題: 様相（「起きる」と「起きることがある」が 0.98）を厳密に分けるか"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-repo", "parent": "llint", "title": "PoC のリポジトリを公開（public）", "note": "コード・例・照合結果の再現手順", "link": "https://github.com/takamitsu-ishioka/llint"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-repo", "status": "done", "reason": "ユーザー判断で public 公開"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-ex082", "parent": "llint", "title": "試験対象を増やす: note 記事 082（診察待ち）。ヒトの 6 前提を .wm、Claude の回答を文書にする", "link": "https://note.com/kisaburo_y/n/n3b5cb4ece2ff"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-ex082-chunk", "parent": "llint-ex082", "title": "長い文書で LLM が括弧を誤る → 段落ごとに渡し、木を 2 段に限る", "note": "一括では失敗。段落ごと＋入れ子ありでも 1 段落が 3 回失敗。2 段に限ると全段落成功。ffmpeg の結果は変わらず"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-ex082-chunk", "status": "chosen", "reason": "56 命題・8 関係に分けられた"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-ex082-result", "parent": "llint-ex082", "title": "結果: 指摘の多くは LLM の構造の誤り（主従の向きの取り違え）と、前提だけの .wm による「検査できない」", "note": "tree は 4 命題しか一致せず、embed（0.6）は同じ話題の文が 0.6〜0.7 で誤一致。表に無い接続表現 11 種"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-premise-rule", "parent": "llint-ex082", "title": "分岐点: 「結論が前提から導けるか、前提以外に何を使ったか」を見る規則を足すか"}
