@@ -34,3 +34,7 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-autonomous", "parent": "llint", "title": "上限なし。自律探索モードで進める"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-autonomous", "status": "chosen", "reason": "AI が自律的に進め、人間は分岐の選択とバックトラックの判断だけを行う"}
 {"ts": "2026-12-03", "op": "status", "id": "log-format", "status": "done", "reason": "JSON Lines に決めた"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-wm", "status": "abandoned", "reason": "根（定義と倫理）は導けない一次情報なので、CLAUDE.md から抽出するのではなくヒトが与える"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-wm-root", "parent": "llint", "title": "最初の .wm: 根（定義と倫理）はヒトが署名して与え、その下を CLAUDE.md から抽出する", "note": "根は ~/.claude/CLAUDE.md の「根（定義と倫理）」。生きる＝観測・考える・行動のループ、考える＝主観的幸福への道（命題遷移網上の経路）の探索"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-wm-root", "status": "chosen", "reason": "探索モードと倫理を、ユーザーが生きることを AI が手伝う枠組みの公理として定義した"}
+{"ts": "2026-12-03", "op": "add", "id": "log-as-data", "parent": "llint", "title": "探索ログ自体を LLint の最初の実データにする", "note": "ノード＝命題、採用・棄却＝遷移の選択。探索ログは命題遷移網上を歩いた跡"}
