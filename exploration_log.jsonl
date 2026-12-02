@@ -69,3 +69,7 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-embed", "parent": "llint-verb-synonym", "title": "埋め込みベクトルで語・命題の近さを測る（手元の多言語 MiniLM、ONNX）", "note": "Anthropic には埋め込みモデルが無い。PC は 7.9GB 中 81% 使用・GPU なしのため、小さいモデルを手元で。ピーク 685MB"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-embed-probe", "parent": "llint-embed", "title": "測定: 入れる/インストールする 0.61、文脈付き 0.85、apt/パッケージマネージャー 0.75、apt/コンテナ 0.43、起きる/起きない 0.45、ません/ない 0.99", "note": "予想に反して否定は離れた（0.45）。ただし誤一致の apt/コンテナ（0.43）と同じ程度で、しきい値で分けるのは危うい"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-embed-probe", "status": "done", "reason": "言い換えは拾える。否定は木から厳密に取る方針を保つ"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-embed-matcher", "parent": "llint-embed", "title": "一致判定 embed: 近さは埋め込み、否定・肯定は木の述語から決定的に比べる（食い違えば 0）", "note": "しきい値 0.6。誤一致だった apt/コンテナ（0.43）は落ちる"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-embed-matcher", "status": "chosen", "reason": "命題 w10 が無くても apt の飛躍と足りない前提を指摘できた（0.74）。w10 があると 0.87 に上がる。否定の歯止めは「依存する」と「依存しない」（埋め込み 0.79）の誤一致を防いだ"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-verb-synonym", "status": "done", "reason": "embed で解決"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-modality", "parent": "llint-embed-matcher", "title": "残る課題: 様相（「起きる」と「起きることがある」が 0.98）を厳密に分けるか"}
