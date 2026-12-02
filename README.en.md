@@ -22,6 +22,8 @@ Don't try to pass head-on through the screening by age, HR departments, and inte
 
 ## 3. Income Sources (pursued in parallel)
 
+List of services and prices (SSoT): [service_menu.tsv](service_menu.tsv). The service menu article on note is a manuscript written from it.  
+
 1. Shikan (taking service: employment, contract work, advisory roles) → [jobs/shikan/](jobs/shikan/)
    - [Work history document](jobs/shikan/shokumu_keirekisho.md)
    - Sample proposal: [Proposal for Refactoring Management Philosophy](jobs/shikan/management_refactoring_proposal.md)
@@ -96,6 +98,7 @@ The command post is a collective leadership made up of a human and multiple Ghos
 - [yamada_ghost/](yamada_ghost/): Yamada Ghost
   - [concept.md](yamada_ghost/concept.md): Concept (decided and undecided matters)
   - [sources/](yamada_ghost/sources/): Primary sources for the concept (conversation logs with ChatGPT)
+- [service_menu.tsv](service_menu.tsv): List of services and prices. Columns: income source (numbered as in §3), service, price, status
 - [tools/](tools/)
   - [chatgpt_share_export.sh](tools/chatgpt_share_export.sh): Extract a conversation as Markdown from a ChatGPT share link
 

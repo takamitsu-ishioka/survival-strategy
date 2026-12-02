@@ -22,6 +22,8 @@
 
 ## 3. 収入源（並行して進める）
 
+サービスと料金の一覧（SSoT）: [service_menu.tsv](service_menu.tsv)。note のサービスメニュー記事は、ここから書く原稿である。  
+
 1. 仕官（就職・業務委託・顧問） → [jobs/shikan/](jobs/shikan/)
    - [職務経歴書](jobs/shikan/shokumu_keirekisho.md)
    - 提案の見本: [経営思想のリファクタリング提案書](jobs/shikan/management_refactoring_proposal.md)
@@ -96,6 +98,7 @@
 - [yamada_ghost/](yamada_ghost/): 山田Ghost
   - [concept.md](yamada_ghost/concept.md): 構想（確定事項・未決事項）
   - [sources/](yamada_ghost/sources/): 構想の一次資料（ChatGPT との対話ログ）
+- [service_menu.tsv](service_menu.tsv): サービスと料金の一覧。列は収入源（§3 の番号）・サービス・料金・状態
 - [tools/](tools/)
   - [chatgpt_share_export.sh](tools/chatgpt_share_export.sh): ChatGPT の共有リンクから、会話を Markdown にして取り出す
 
