@@ -38,3 +38,15 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-wm-root", "parent": "llint", "title": "最初の .wm: 根（定義と倫理）はヒトが署名して与え、その下を CLAUDE.md から抽出する", "note": "根は ~/.claude/CLAUDE.md の「根（定義と倫理）」。生きる＝観測・考える・行動のループ、考える＝主観的幸福への道（命題遷移網上の経路）の探索"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-wm-root", "status": "chosen", "reason": "探索モードと倫理を、ユーザーが生きることを AI が手伝う枠組みの公理として定義した"}
 {"ts": "2026-12-03", "op": "add", "id": "log-as-data", "parent": "llint", "title": "探索ログ自体を LLint の最初の実データにする", "note": "ノード＝命題、採用・棄却＝遷移の選択。探索ログは命題遷移網上を歩いた跡"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-place", "parent": "llint", "title": "PoC の置き場所"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-place-ss", "parent": "llint-place", "title": "survival-strategy の中に置く"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-place-ss", "status": "abandoned", "reason": "戦略と実装を混ぜることになる（責務を混ぜるな）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-place-repo", "parent": "llint-place", "title": "独立したローカルリポジトリ ~/projects/llint（リモートなし）"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-place-repo", "status": "chosen", "reason": "後から GitHub に出すのも、場所を変えるのも安い"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-place", "status": "done", "reason": "独立リポジトリに決めた"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-iter1", "parent": "llint", "title": "第 1 反復: 最小構成を作って通す", "note": "llint_text_parse.sh（claude -p）・llint_proposition_edit.sh（端末の CUI）・llint_document_check.sh（決定的）。FFmpeg の例で飛躍と足りない前提を検出"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-iter1", "status": "done", "reason": "3 部品が通った。一致判定が弱点だと分かった（apt がコンテナに誤一致、条件を文言に埋め込まれると不一致）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-matcher", "parent": "llint", "title": "一致判定の改良（分岐点）", "note": "現状は文字バイグラムの Jaccard。構想 §4.3 の誤一致が再現した"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-matcher-alias", "parent": "llint-matcher", "title": "人間による統合（別名を .wm に足す精錬）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-matcher-llm", "parent": "llint-matcher", "title": "LLM による一致判定（上位候補だけを LLM が判定し、結果をキャッシュ）"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-matcher-embed", "parent": "llint-matcher", "title": "埋め込みベクトルによる一致判定（API か ローカルモデル）"}
