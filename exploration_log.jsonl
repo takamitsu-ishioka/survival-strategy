@@ -82,3 +82,5 @@
 {"ts": "2026-12-03", "op": "add", "id": "llint-premise-rule", "parent": "llint-ex082", "title": "分岐点: 「結論が前提から導けるか、前提以外に何を使ったか」を見る規則を足すか"}
 {"ts": "2026-12-03", "op": "add", "id": "llint-table-output", "parent": "llint-ex082-chunk", "title": "LLM は表で答え、Python が括弧を組む（ヒトの提案: 手順は決定論、判断は非決定論）", "note": "LLM は clause/phrase/conn/skip の表を返す。表の語をつなぐと本文に一致することを Python が検査し、落ちたら誤りを添えて再試行", "link": "https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_text_tree.py"}
 {"ts": "2026-12-03", "op": "status", "id": "llint-table-output", "status": "chosen", "reason": "ffmpeg は従来と同じ 2 件の指摘。記事 082 は 11 段落すべて通過（71 命題）。S 式版で起きていた本文に無い語の追加を検査で拒否できる"}
+{"ts": "2026-12-03", "op": "add", "id": "llint-no-pos", "parent": "llint-table-output", "title": "品詞（ラベル）を捨て、構造は入れ子で表す（ヒトの提案: 助詞相当も品詞も要らない、見える構造は表現する）", "note": "S 式の形式はヒトが決めた: CAR がシンボルなら非終端 (PHRASE ...)、文字列なら終端 (\"語\")。LLM は 1 行 1 節で本文を括弧でまとめ、括弧の数え間違いはスクリプトが補修する", "link": "https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_sexpr.py"}
+{"ts": "2026-12-03", "op": "status", "id": "llint-no-pos", "status": "chosen", "reason": "ffmpeg の指摘は変換前と同じ。記事 082 は全段落通過（64 命題・9 関係）。補修が要ったのは 1 行だけ。「情報の欠如と自由の欠如」の全体と要素の違いが入れ子で見える"}
