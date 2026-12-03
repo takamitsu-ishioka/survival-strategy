@@ -219,10 +219,14 @@
         - **結果: 指摘の多くは LLM の構造の誤り（主従の向きの取り違え）と、前提だけの .wm による「検査できない」**（探索中）
           - tree は 4 命題しか一致せず、embed（0.6）は同じ話題の文が 0.6〜0.7 で誤一致。表に無い接続表現 11 種
         - **分岐点: 「結論が前提から導けるか、前提以外に何を使ったか」を見る規則を足すか**（探索中）
-          - **「因が無い果」の多くは常識の欠如。AI が提案した常識を署名なしの .wm にし、規則 unstated_assumption で前提・常識・どこにもつながらない、を分ける**（探索中） → [参照](https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_commonsense_propose.sh)
+          - **「因が無い果」の多くは常識の欠如。AI が提案した常識を署名なしの .wm にし、規則 unstated_assumption で前提・常識・どこにもつながらない、を分ける**（採用） → [参照](https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_commonsense_propose.sh)
             - 規則: causes の根 X は X を、implies の根 X は「X ならば Y」を照合（条件は主張ではない）。記事 082 で常識 25 件を Sonnet が提案
+            - 2026-12-03 採用: 常識の一覧は有用。署名の有無で強い指摘と弱い指摘を分けられる
             - **結果: causes の根は著者の持ち込み 2 件（d39・d47）を拾えた。implies 側は埋め込みの近さが含意でないため判定できない**（探索中）
               - 「X ならば Y」は話題が同じだけで前提に 0.6〜0.7 で一致する。常識の一覧そのものは有用（c14「対面でしかできない行為がある」は p2 の限界を示す）
+              - **causes と implies を supports にまとめ、主張の度合いを conf（連続値）で表す（ヒトの指摘: 両者は矢印の時間軸に対する角度の違いにすぎず、90° の例は現実に無い。カテゴリの本質はウソ）**（採用） → [参照](https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_document_check.py)
+                - 規則 unstated_assumption は c × gap(X) + (1 − c) × gap(X ならば Y) の連続にした。度合いは LLM が節ごとに判断
+                - 2026-12-03 採用: 記事 082 で上位 2 件は著者の持ち込み（d44・d52）。LLM は「待ち時間が長いからではありません」の根に 0.0 を付けた。ffmpeg の指摘は変わらず。「X ならば Y」が前提から導けるかは、まだ近さで代用している
   - **その他の収益源**（探索中）
   - **営業: 店番と御用聞き**（探索中）
   - **司令塔のあり方**（探索中）
