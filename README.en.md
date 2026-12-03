@@ -227,6 +227,8 @@ The tree below is rendered from [exploration_log.jsonl](exploration_log.jsonl) w
               - **causes と implies を supports にまとめ、主張の度合いを conf（連続値）で表す（ヒトの指摘: 両者は矢印の時間軸に対する角度の違いにすぎず、90° の例は現実に無い。カテゴリの本質はウソ）**（採用） → [参照](https://github.com/takamitsu-ishioka/llint/blob/main/bin/llint_document_check.py)
                 - 規則 unstated_assumption は c × gap(X) + (1 − c) × gap(X ならば Y) の連続にした。度合いは LLM が節ごとに判断
                 - 2026-12-03 採用: 記事 082 で上位 2 件は著者の持ち込み（d44・d52）。LLM は「待ち時間が長いからではありません」の根に 0.0 を付けた。ffmpeg の指摘は変わらず。「X ならば Y」が前提から導けるかは、まだ近さで代用している
+                - **README を根（対象・定義・倫理）の順に書き、主張の度合いから話者の確信度を外す（ヒトの提案: 形式体系は対象外と明示、と思う・らしい は論理推論に要らない）**（採用） → [参照](https://github.com/takamitsu-ishioka/llint#1-根)
+                  - 2026-12-03 採用: 指示を変えた後も、ぼかし表現が値を少し下げる（らしいので → 0.9、と思う → 0.7〜0.75）。仮定の「もし雨が降れば」は 0.1
   - **その他の収益源**（探索中）
   - **営業: 店番と御用聞き**（探索中）
   - **司令塔のあり方**（探索中）
