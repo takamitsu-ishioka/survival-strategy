@@ -105,3 +105,6 @@
 {"ts": "2026-12-04", "op": "add", "id": "command-aws-notices", "parent": "command", "title": "AWS の「要対応」通知を imc（毎朝の集約と要対応通知）に流し込み、見落としを防ぐ（未着手の候補）", "note": "きっかけ: starship.jp の API が止まっていた。DB_HOST が旧 Aurora クラスターの名前のままで、名前が消えていた。AWS の要対応通知を見落としたことが原因という仮説（未検証。Health Dashboard のイベントログと CloudTrail で確かめられる）。README §5 の「口煩い秘書」の実例になる"}
 {"ts": "2026-12-04", "op": "status", "id": "s1-apply-a", "status": "done", "reason": "応募した（HERP の企業フォーム）。書類選考の結果待ち"}
 {"ts": "2026-12-04", "op": "add", "id": "s1-observe-form", "parent": "s1-apply-a", "title": "観測: 応募先 A のフォームは決まった欄とファイルの添付だけで、自由記述欄が無かった。手間は文章ではなく、欄の粒度（姓名・学歴の分割、プルダウン）と添付にあった", "note": "応募パックの文章（志望動機・自己PR）は使わず、職務経歴書の PDF で伝えた。次に応募パックを作る前に、フォームの欄を先に見る。fixed.md.template は欄の粒度に合わせて分ける"}
+{"ts": "2026-12-04", "op": "add", "id": "s1-apply-b", "parent": "s1-search-a", "title": "応募先 B（AI ソリューションの会社、AI エンジニア、業務委託）に応募する"}
+{"ts": "2026-12-04", "op": "status", "id": "s1-apply-b", "status": "done", "reason": "応募した。同じ HERP のフォームが前回の入力済みで出てきたので、同意のチェックと送信だけで済んだ"}
+{"ts": "2026-12-04", "op": "add", "id": "s1-observe-herp-reuse", "parent": "s1-apply-b", "title": "観測: HERP は 2 社目から入力済みのフォームが出る。応募 1 件の手間は 1 社目の記入に集中し、2 社目以降はほぼ 0", "note": "同じ受け付けの仕組み（HERP）を使う求人をまとめて応募すると、1 件あたりの手間が下がる。applications.tsv の HERP の候補は残り 2 件"}
