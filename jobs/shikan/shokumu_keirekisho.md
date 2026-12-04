@@ -49,7 +49,7 @@
 - AI コーディングエージェントと協働し、最小構成から命題グラフの再帰構造までを 2 日で作った  
 - 構想: https://zenn.dev/kisaburo_y/articles/e5834adf138646 / 実装: https://github.com/takamitsu-ishioka/llint  
 
-### 2026 年 8 月〜 作業報告の自動化「worklog」の開発（現職の業務で使う社内ツール、個人で開発）
+### 2026 年 8 月〜 作業報告の自動化「worklog」の開発（現職の自分の業務で毎日使う道具、個人で開発。利用者は本人のみ）
 
 - 環境: Linux (WSL), Claude Code, Jira API, freee 人事労務 API（OAuth） / Python, bash  
 - AI コーディングエージェントとの対話ログを事後に解析し、作業と GitHub issue・Jira チケットの対応を推定して、日々の作業時間の記録を作る。「作業報告」という行為そのものを無くすのが目的  

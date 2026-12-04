@@ -107,7 +107,7 @@
 - 構想: https://zenn.dev/kisaburo_y/articles/e5834adf138646 / 実装: https://github.com/takamitsu-ishioka/llint  
 - 役割: 構想・設計判断（ヒト）、実装（AI コーディングエージェントとの協働）  
 
-### 10. 作業報告の自動化「worklog」（現職の業務で使う社内ツール、個人で開発）2026-08–
+### 10. 作業報告の自動化「worklog」（現職の自分の業務で毎日使う道具、個人で開発。利用者は本人のみ）2026-08–
 
 - 環境: Linux (WSL), Claude Code（AI コーディングエージェント）, Jira API, freee 人事労務 API（OAuth）  
 - 言語: Python, bash  
