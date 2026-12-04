@@ -97,6 +97,7 @@ The command post is a collective leadership made up of a human and multiple Ghos
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): Prepare conversation logs for publication
   - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): Write an application pack (answers to paste into the form) tailored to a job posting
   - [tools/application_pack_feed.sh](jobs/tools/application_pack_feed.sh): Send the items of an application pack to the clipboard one by one (the human only pastes)
+  - [tools/application_rirekisho_build.sh](jobs/tools/application_rirekisho_build.sh): Fill the resume (rirekisho) template with values from _fixed.md and an application pack (only the script reads the personal data)
 - [yamada_ghost/](yamada_ghost/): Yamada Ghost
   - [concept.md](yamada_ghost/concept.md): Concept (decided and undecided matters)
   - [sources/](yamada_ghost/sources/): Primary sources for the concept (conversation logs with ChatGPT)

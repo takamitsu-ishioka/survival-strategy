@@ -97,6 +97,7 @@
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): 対話ログを公開用に整える
   - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): 求人票から、その求人に合わせた応募パック（フォームに貼る答え）を作る
   - [tools/application_pack_feed.sh](jobs/tools/application_pack_feed.sh): 応募パックの項目を 1 つずつクリップボードに送る（ヒトは貼るだけ）
+  - [tools/application_rirekisho_build.sh](jobs/tools/application_rirekisho_build.sh): 履歴書のテンプレートに _fixed.md と応募パックの値を差し込む（個人情報はスクリプトだけが読む）
 - [yamada_ghost/](yamada_ghost/): 山田Ghost
   - [concept.md](yamada_ghost/concept.md): 構想（確定事項・未決事項）
   - [sources/](yamada_ghost/sources/): 構想の一次資料（ChatGPT との対話ログ）
