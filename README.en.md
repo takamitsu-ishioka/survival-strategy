@@ -262,4 +262,6 @@ The tree below is rendered from [exploration_log.jsonl](exploration_log.jsonl) w
         - 2026-12-03 棄却: 木には自然だが、自前のパーサーが要る。手編集より追記とバックトラックが中心なので合わない
       - **JSON Lines（1 行 1 イベント、親 ID 方式）。README はそこから描き出す**（採用）
         - 2026-12-03 採用: 追記が 1 行、差分が 1 行、バックトラックも出来事として残る。LLint の保存形式とも揃う
+    - **AWS の「要対応」通知を imc（毎朝の集約と要対応通知）に流し込み、見落としを防ぐ（未着手の候補）**（探索中）
+      - きっかけ: starship.jp の API が止まっていた。DB_HOST が旧 Aurora クラスターの名前のままで、名前が消えていた。AWS の要対応通知を見落としたことが原因という仮説（未検証。Health Dashboard のイベントログと CloudTrail で確かめられる）。README §5 の「口煩い秘書」の実例になる
 <!-- exploration_log:end -->
