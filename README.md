@@ -95,6 +95,8 @@
   - [timeline.md](jobs/timeline.md): 期日と段取り（雇用保険と開業の順番）
   - [sessions/](jobs/sessions/): AI（Claude Code）との対話ログ
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): 対話ログを公開用に整える
+  - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): 求人票から、その求人に合わせた応募パック（フォームに貼る答え）を作る
+  - [tools/application_pack_feed.sh](jobs/tools/application_pack_feed.sh): 応募パックの項目を 1 つずつクリップボードに送る（ヒトは貼るだけ）
 - [yamada_ghost/](yamada_ghost/): 山田Ghost
   - [concept.md](yamada_ghost/concept.md): 構想（確定事項・未決事項）
   - [sources/](yamada_ghost/sources/): 構想の一次資料（ChatGPT との対話ログ）
@@ -128,6 +130,8 @@
   - **仕官（就職・業務委託・顧問）**（探索中）
     - **普通の求人への応募（幅優先）。§2 の基本戦略が避けている道も試し、反応を観測する**（探索中）
       - A: 登録不要の求人検索から始め、B: スカウト型サイトを併用する。条件は絶対ではなく、スポット・副業・低賃金の組み合わせも可
+      - **応募フォームの手間を軽くする: 応募パック（LLM が求人ごとに答えを書く）＋クリップボード送り（ヒトは貼るだけ）**（探索中）
+        - Selenium・ブックマークレットは採らない（GUI を AI・スクリプトが操作しない規則、CAPTCHA・利用規約、サイトごとの保守）。同じフォームへの応募が多いと分かれば再検討
   - **サイバー便利屋**（探索中）
   - **技術・哲学コンサルティング**（探索中）
   - **山田Ghost と Ghost 導入サービス**（探索中）

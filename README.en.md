@@ -95,6 +95,8 @@ The command post is a collective leadership made up of a human and multiple Ghos
   - [timeline.md](jobs/timeline.md): Deadlines and steps (the order of employment insurance and starting a business)
   - [sessions/](jobs/sessions/): Conversation logs with AI (Claude Code)
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): Prepare conversation logs for publication
+  - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): Write an application pack (answers to paste into the form) tailored to a job posting
+  - [tools/application_pack_feed.sh](jobs/tools/application_pack_feed.sh): Send the items of an application pack to the clipboard one by one (the human only pastes)
 - [yamada_ghost/](yamada_ghost/): Yamada Ghost
   - [concept.md](yamada_ghost/concept.md): Concept (decided and undecided matters)
   - [sources/](yamada_ghost/sources/): Primary sources for the concept (conversation logs with ChatGPT)
@@ -128,6 +130,8 @@ The tree below is rendered from [exploration_log.jsonl](exploration_log.jsonl) w
   - **仕官（就職・業務委託・顧問）**（探索中）
     - **普通の求人への応募（幅優先）。§2 の基本戦略が避けている道も試し、反応を観測する**（探索中）
       - A: 登録不要の求人検索から始め、B: スカウト型サイトを併用する。条件は絶対ではなく、スポット・副業・低賃金の組み合わせも可
+      - **応募フォームの手間を軽くする: 応募パック（LLM が求人ごとに答えを書く）＋クリップボード送り（ヒトは貼るだけ）**（探索中）
+        - Selenium・ブックマークレットは採らない（GUI を AI・スクリプトが操作しない規則、CAPTCHA・利用規約、サイトごとの保守）。同じフォームへの応募が多いと分かれば再検討
   - **サイバー便利屋**（探索中）
   - **技術・哲学コンサルティング**（探索中）
   - **山田Ghost と Ghost 導入サービス**（探索中）
