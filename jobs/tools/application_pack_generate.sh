@@ -49,7 +49,8 @@ Rules:
 - 希望条件: the applicant can start on or after 2027-04-01. The conditions in the materials are not absolute: spot work, side jobs and lower pay are acceptable. State salary as 応相談 unless the posting gives a range, then say the range is acceptable.
 - Do not mention age, birth year or the end of the current contract unless the posting asks.
 - Write in polite form (です・ます). No headings other than the ones above. No Markdown emphasis.
-- 要確認（貼らない）: bullet points the applicant must check before sending (unclear requirements, claims you could not support, limits on length).'
+- 要確認（貼らない）: bullet points the applicant must check before sending (unclear requirements, claims you could not support, limits on length).
+- If the posting requires a number of years with a specific language, framework or middleware, add a bullet to 要確認 naming that condition and saying that the 経験年数について note in shikan/free_text.md can be pasted into a free-text field. Do not argue about it in the other items.'
 
 tmp_dir="$(mktemp -d)"
 trap 'rm -rf "$tmp_dir"' EXIT

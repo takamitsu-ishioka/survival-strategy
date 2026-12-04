@@ -30,7 +30,7 @@
 
 | 分類 | 内容（括弧内は主に使った時期） |
 |---|---|
-| 言語 | C++（1990〜現在）、C#（2000 年代、2024〜）、TypeScript / Vue 3 / Nuxt（2023〜）、JavaScript / jQuery（2010〜）、PHP（2010〜）、Python、bash、Java、C、Lisp |
+| 言語 | C++（1990〜現在）、C#（2000 年代、2024〜）、TypeScript / Vue 3 / Nuxt（2023〜）、JavaScript / jQuery（2010〜）、PHP（2010〜）、Python（2023〜。2026 年春からは AI コーディングエージェントと協働して毎日）、bash、Java、C、Lisp |
 | クラウド | Azure（2023〜）: AI Service, Speech SDK ほか / AWS（2010〜2024）: EC2, RDS/Aurora, ELB, EFS, S3, CloudWatch, VPN |
 | OS | Linux（Amazon Linux, Ubuntu, Fedora）、FreeBSD、各種 UNIX、Windows / Windows Server |
 | DB | PostgreSQL（RDS/Aurora）、MySQL |
