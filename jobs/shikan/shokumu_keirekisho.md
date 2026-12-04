@@ -49,7 +49,7 @@
 - AI コーディングエージェントと協働し、最小構成から命題グラフの再帰構造までを 2 日で作った  
 - 構想: https://zenn.dev/kisaburo_y/articles/e5834adf138646 / 実装: https://github.com/takamitsu-ishioka/llint  
 
-### 2024 年 10 月〜現在 ミリ波センサーシステムの開発（株式会社ドミノソフト）
+### 2024 年 10 月〜現在 ミリ波センサーシステムの開発（合同会社ドミノソフト）
 
 - 環境: Azure（マネージドサービス）, MongoDB / Vue 3, C# (.NET)  
 - 役割: プログラマー  
