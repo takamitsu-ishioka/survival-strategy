@@ -24,4 +24,4 @@
 
 ## 応募管理
 
-[applications.tsv](applications.tsv): 1 行 1 件。応募先の社名と選考状況が他の応募先から見えないよう、git の管理外（ローカルのみ）にしている。列は `company channel url status next_action due note`（TSV）。status は `candidate|applied|interview|offer|rejected|declined`。  
+[applications.tsv](applications.tsv): 1 行 1 件。応募先の社名と選考状況が他の応募先から見えないよう、git の管理外（ローカルのみ）にしている。列は `company channel kind effort url status next_action due note`（TSV）。kind は雇用形態（正社員・契約社員・業務委託・副業 など）、effort は応募の手間（例: 「低: サイト登録の後」「中: 企業のフォーム」）。status は `candidate|applied|interview|offer|rejected|declined`。  
