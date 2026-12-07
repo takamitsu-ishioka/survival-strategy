@@ -47,7 +47,7 @@ List of services and prices (SSoT): [service_menu.tsv](service_menu.tsv). The se
      3. Nagging secretary: manages pending matters and prompts the person to take the necessary actions
 5. Other: technical translation, proofreading, technical advisory, lectures, sales of development tools
 
-Note: Receiving money from items 2 to 5 may affect the receipt of employment insurance and the rules of employment at the current job. Decide the order together with [jobs/timeline.md](jobs/timeline.md).  
+Note: Decide when to start receiving money from items 2 to 5 after checking the rules of employment at the current job and other conditions.  
 
 ## 4. Sales: Shopkeeping and Errand-Running
 
@@ -92,7 +92,6 @@ The command post is a collective leadership made up of a human and multiple Ghos
   - [profile/career.md](jobs/profile/career.md): SSoT. Career, skills, and self-promotion
   - [benriya/](jobs/benriya/): Cyber handyman
   - [shikan/](jobs/shikan/): Shikan
-  - [timeline.md](jobs/timeline.md): Deadlines and steps (the order of employment insurance and starting a business)
   - [sessions/](jobs/sessions/): Conversation logs with AI (Claude Code)
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): Prepare conversation logs for publication
   - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): Write an application pack (answers to paste into the form) tailored to a job posting

@@ -47,7 +47,7 @@
      3. 口煩い秘書: 未決の案件を管理し、本人に必要な行動を促す
 5. その他: 技術翻訳、プルーフリード、技術顧問、講演、開発ツールの販売
 
-注意: 2〜5 でお金を受け取ると、雇用保険の受給や現職の就業規則に関わるおそれがある。順番は [jobs/timeline.md](jobs/timeline.md) と合わせて決める。  
+注意: 2〜5 でお金を受け取り始める時期は、現職の就業規則などを確かめてから決める。  
 
 ## 4. 営業: 店番と御用聞き
 
@@ -92,7 +92,6 @@
   - [profile/career.md](jobs/profile/career.md): SSoT。経歴・スキル・自己PR
   - [benriya/](jobs/benriya/): サイバー便利屋
   - [shikan/](jobs/shikan/): 仕官
-  - [timeline.md](jobs/timeline.md): 期日と段取り（雇用保険と開業の順番）
   - [sessions/](jobs/sessions/): AI（Claude Code）との対話ログ
   - [tools/session_sanitize.sh](jobs/tools/session_sanitize.sh): 対話ログを公開用に整える
   - [tools/application_pack_generate.sh](jobs/tools/application_pack_generate.sh): 求人票から、その求人に合わせた応募パック（フォームに貼る答え）を作る

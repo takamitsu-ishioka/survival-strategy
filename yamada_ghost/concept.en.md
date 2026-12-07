@@ -85,4 +85,4 @@ yamada-ghost/
 - [ ] How to receive deferred payment (optional tips, or deferred payment with an obligation to pay)  
 - [ ] Write the git introduction manual (docs/git.md)  
 - [ ] The subject of the first comparison article (giving the same request to ordinary Claude Code and Yamada Ghost)  
-- [ ] **When to start receiving money, and its relationship to employment insurance (the benefit for elderly job seekers) and the current employer's work rules** (see [jobs/timeline.md](../jobs/timeline.md)). Free publication alone seems unlikely to be a problem, but this is speculation. Confirm at Hello Work
+- [ ] **When to start receiving money, and its relationship to the current employer's work rules and other conditions**. Free publication alone seems unlikely to be a problem, but this is speculation. To be confirmed

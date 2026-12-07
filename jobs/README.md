@@ -47,7 +47,6 @@ shikan/applications.tsv  応募管理
 shikan/fixed.md.template  応募フォームの固定の項目（氏名・住所など）の雛形。_fixed.md にコピーしてヒトが書く（git 管理外）
 shikan/_packs/           求人ごとの応募パック（git 管理外）
 shikan/free_text.md      自由記述欄の文案（経験年数について・この応募の作り方）。応募パックと同じ形で、クリップボード送りに渡せる
-timeline.md              期日と段取り（雇用保険と開業の順番）
 sessions/                AI（Claude Code）との対話ログ
 tools/session_sanitize.sh  対話ログを公開用に整える（伏せる規則は tools/_redaction_rules.tsv、git 管理外）
 tools/application_pack_generate.sh  求人票から、その求人に合わせた応募パック（フォームに貼る答え）を作る（LLM）
