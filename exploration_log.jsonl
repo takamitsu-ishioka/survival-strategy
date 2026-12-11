@@ -130,3 +130,4 @@
 {"ts": "2026-12-08", "op": "status", "id": "sales-food-sample", "status": "chosen", "reason": "客が自分で見て決められ、気づいていなかったニーズも引き出せる。作るのはもう少し後。最初の一品は「この PC だけ LAN が切れる」の診断書（原因が確定してから）"}
 {"ts": "2026-12-12", "op": "add", "id": "sales-jibundev-feedback", "parent": "sales", "title": "JibunDev を友人・知人・有名人に試してもらう（主目的はフィードバック、次に名前を広めること）", "note": "頼む相手で分ける: 技術者でない友人（使えるかの観測）、技術者（批評）、有名人（名前を広める。試用は頼まない）。Claude を知らない人向けにサイトへ「Claude って何？」のページを足した。フィードバックの送り先は JibunDev の外から・中からの 2 系統（設計は未決）"}
 {"ts": "2026-12-12", "op": "status", "id": "sales-jibundev-feedback", "status": "open", "reason": "最初の一手として、京大で機械翻訳をやっていた頃の仲間と先生の ML に、近況報告とお試しのお願いを送った（山田が送信）。返事は個人宛てに頼んだ"}
+{"ts": "2026-12-12", "op": "status", "id": "sales-jibundev-feedback", "status": "open", "reason": "二手目として、大学時代の友人の LINE グループに案内を送った（山田が手で送信）。頼みごとは 3 段（無料の Claude に話してみる → JibunDev を入れる → 一言）。starship.jp の LINE Bot は Bot の名前で投稿されるので使わなかった"}
