@@ -57,6 +57,7 @@ Leave sales to AI as much as possible.
    - note's service menu and profile
    - Publishing technical articles and philosophy
    - Publishing implementations and PoCs on GitHub (this repository is one of them)
+   - PLATON, which replays the process of reasoning (a part of the demo site) → [platon/](platon/)
    - Handling inquiries through the published Yamada Ghost (concept)
 2. Errand-running (going out to them)
    - Find people who have problems from SNS and public information
