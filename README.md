@@ -57,7 +57,7 @@
    - note のサービスメニュー・プロフィール
    - 技術記事・思想の公開
    - GitHub での実装・PoC の公開（このリポジトリもその一つ）
-   - 推論の過程を再生して見せる PLATON（デモサイトの部品） → [platon/](platon/)
+   - 推論の過程を再生して見せる PLATON（デモサイトの部品） → [platon/](platon/)、[Web で再生](https://takamitsu-ishioka.github.io/survival-strategy/platon/)
    - 公開した山田Ghost による問い合わせ対応（構想）
 2. 御用聞き（出向く）
    - SNS や公開情報から、問題を抱えている人を見つける

@@ -6,7 +6,7 @@ PLATON is a static page that replays dialogue and work logs as text, pausing at 
 It was born on 2026-12-15, in a conversation with ChatGPT, as one of the views of LLint.  
 No video, no server, and no mechanism for connecting AIs to each other is needed. Just open `index.html` in a browser.  
 
-Index page: [index.html](index.html)  
+Index page: [index.html](index.html) ([play on the web](https://takamitsu-ishioka.github.io/survival-strategy/platon/))  
 
 ## Contents
 

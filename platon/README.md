@@ -6,7 +6,7 @@ PLATON は、対話や作業のログを文字のまま再生し、要所で止�
 LLint のビューのひとつとして、2026-12-15 に ChatGPT との対話の中で生まれました。  
 動画も、サーバーも、AI 同士をつなぐ仕組みも要りません。ブラウザで `index.html` を開くだけです。  
 
-一覧のページ: [index.html](index.html)  
+一覧のページ: [index.html](index.html)（[Web で再生](https://takamitsu-ishioka.github.io/survival-strategy/platon/)）  
 
 ## 収録
 
