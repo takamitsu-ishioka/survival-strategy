@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PLATON — 推論の動くビュー</title>
-<meta name="claude:search" content="PLATON は、対話のログを文字のまま再生し、要所で止めて解説を出す静的ページです。このページは、その再生ビュー 5 本への入口の一覧です。各ビューではオート・セミオート・手動の再生、速度の選択、シークができます。">
+<meta name="claude:search" content="PLATON は、対話のログを文字のまま再生し、要所で止めて解説を出す静的ページです。このページは、その再生ビュー 4 本への入口の一覧です。各ビューでは、再生・一時停止、1 つずつ戻る・進む、解説での一時停止、速度の選択、シークができます。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f1,#18201d);--ink:light-dark(#202623,#e8ede8);--sub:light-dark(#5b665e,#b1bcb3);--line:light-dark(#d6ddd5,#46564c);--accent:light-dark(#24634c,#88c9a6);--panel:light-dark(#fff,#232f29)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,6 +32,7 @@ a.card p{margin:6px 0 0}
 <p class="muted">山田喜三郎 × ChatGPT の対話記録</p>
 <h1>PLATON<span>推論の「動くビュー」</span></h1>
 <p>対話のログを文字のまま流し、要所で止めて解説を出します。動画もサーバーも要りません。結論だけでなく、捨てた案や前提が覆った瞬間まで、推論の過程そのものを見せるための LLint のビューです。</p>
+<p class="muted"><a href="https://github.com/takamitsu-ishioka/llint">LLint</a>：文書を命題のつながりに分解し、世界モデルと照らし合わせて、論理の飛躍・矛盾・足りない前提を見つける道具（試作中）。</p>
 </header>
 
 <div class="screen" aria-hidden="true">
@@ -48,7 +49,7 @@ a.card p{margin:6px 0 0}
 
 <a class="card" href="purpose_before_plan/index.html">
 <h2>企画を持って行くな。目的を持って行け💢</h2>
-<div class="meta">日付不明 ・ 18 発言</div>
+<div class="meta">2026-12-15 ・ 18 発言</div>
 <p>腕時計型バイタルセンサーの素朴な質問から、医師が JibunDev でシステムを自作する構想、出版社への営業方針へ。AI が先回りして手段を提案し、ヒトが目的に引き戻す 3 度のバックトラック。</p>
 </a>
 
@@ -62,12 +63,6 @@ a.card p{margin:6px 0 0}
 <h2>操作ボタンを逃がすな――PLATON自身を改良する</h2>
 <div class="meta">2026-12-15 ・ 16 発言</div>
 <p>解説の吹き出しが出るたびにボタンが動く。3 つの案を比べてボタンを上へ移し、直した後の PLATON で、その対話自体を再生する。</p>
-</a>
-
-<a class="card" href="memo/index.html">
-<h2>最初の試作（memo）</h2>
-<div class="meta">2026-12-15 ・ 56 発言</div>
-<p>PLATON が初めて作った自分自身の記録。上の「誕生からスキル化へ」の前半と同じ流れ。</p>
 </a>
 
 <p class="muted">山田喜三郎の発言は原文、ChatGPT の発言は編集要約です。元の会話をすべて書き出したものではありません。構想: 山田喜三郎。</p>

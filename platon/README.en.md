@@ -1,10 +1,10 @@
-# PLATON — A "Moving View" of Reasoning
+# PLATON — a "moving view" of reasoning
 
 [日本語](README.md)  
 
-PLATON is a static page that replays the log of a conversation or work session as text, pausing at key points to show commentary.  
-It was born as one of LLint's views on 2026-12-15, during a conversation with ChatGPT.  
-It needs no video, no server, and no mechanism for connecting AIs to each other. You just open `index.html` in a browser.  
+PLATON is a static page that replays a log of a conversation or piece of work as text, pausing at key points to show commentary.  
+It is one of the views of LLint, and was born on 2026-12-15 in the course of a conversation with ChatGPT.  
+No video, no server, and no mechanism for connecting AIs to each other is needed. You just open `index.html` in a browser.  
 
 Index page: [index.html](index.html) ([Play on the web](https://takamitsu-ishioka.github.io/survival-strategy/platon/))  
 
@@ -12,16 +12,16 @@ Index page: [index.html](index.html) ([Play on the web](https://takamitsu-ishiok
 
 | Directory | Title | Date of conversation | Contents |
 |---|---|---|---|
-| [genesis/](genesis/) | From the birth of PLATON to turning it into a skill | 2026-12-15 | From the idea for a demo site through the definition of PLATON, turning it into a skill, and an inline preview (78 messages). A continuation of memo |
-| [memo/](memo/) | PLATON — A moving view of reasoning (first prototype) | 2026-12-15 | The same flow as the first 56 messages of genesis. Includes the generation script `build_memo.py` |
-| [purpose_before_plan/](purpose_before_plan/) | Don't bring a proposal. Bring a purpose 💢 | Unknown | From a question about a wristwatch-type vital sensor, to the idea of doctors building systems with JibunDev, to a sales approach toward publishers |
-| [ui_revision/](ui_revision/) | Don't let the controls run away: improving PLATON itself | 2026-12-15 | Starting from the observation that the commentary balloons move the controls, three proposals were compared and the buttons were moved to the top of the screen (16 messages). Replayed with PLATON as it was after the fix |
-| [protocol/](protocol/) | PLATON improves itself: from UI to an exchange protocol between AIs | 2026-12-15 | Going through button placement, dimming past messages, removing modes, and smooth scrolling, up to making GitHub the canonical source and writing the handoff procedure between AIs into AGENTS.md (57 messages) |
+| [genesis/](genesis/) | From the birth of PLATON to turning it into a skill | 2026-12-15 | From the concept of a demo site through the definition of PLATON, turning it into a skill, and an inline preview (78 utterances) |
+| [purpose_before_plan/](purpose_before_plan/) | Don't bring a plan. Bring a purpose💢 | 2026-12-15 | From a question about a wristwatch-type vital sensor, to the idea of doctors building systems with JibunDev, to a sales approach for publishers |
+| [ui_revision/](ui_revision/) | Don't let the control buttons run away: improving PLATON itself | 2026-12-15 | Starting from the observation that the commentary speech bubbles make the control buttons move, three options were compared and the buttons were moved to the top of the screen (16 utterances). Replayed with the PLATON as it was after the fix |
+| [protocol/](protocol/) | PLATON improves itself: from the UI to an exchange protocol between AIs | 2026-12-15 | Through button placement, dimming past utterances, abolishing modes, and smooth scrolling, up to making GitHub the source of truth and writing the handoff procedure between AIs in AGENTS.md (57 utterances) |
 
-## Sources and handling
+## Origins and handling
 
-- All five are based on ZIP files created by ChatGPT's PLATON skill
-- The canonical source of the replay components is [takamitsu-ishioka/platon](https://github.com/takamitsu-ishioka/platon). The four other than memo were rebuilt on 2026-12-15 from their respective `replay.json` files using the canonical builder (commit 555ca4e). The data (`replay.json` and `replay_data.js`) is as it was in the ZIP files; only the appearance and controls changed (removal of modes, dimming of past messages, smooth scrolling, moving the controls to the top). For protocol, the rebuilt result matched ChatGPT's ZIP byte for byte
-- memo is the first prototype, made before there was a builder, and has no `replay.json`. Reconstructing the input from the page would mix in guesswork, so it has not been rebuilt. Only the rearrangement that moves the play button and seek bar to the top of the screen has been applied. memo/README.md and build_memo.py are kept as a record of ChatGPT's output and have been neither translated nor modified (build_memo.py is still as it was before the rearrangement)
-- Kisaburo Yamada's messages are the original text; ChatGPT's messages are edited summaries. This is not a complete export of the conversation
-- Kisaburo Yamada decided on 2026-12-15 to publish these (the note on each page saying "needs confirmation before publication" dates from when the page was created)
+- All four are based on ZIP files created by ChatGPT's PLATON skill
+- The source of truth for the playback components is [takamitsu-ishioka/platon](https://github.com/takamitsu-ishioka/platon). All four were rebuilt on 2026-12-15 from their respective `replay.json` using the builder from the source of truth (commit 555ca4e). The data (`replay.json` and `replay_data.js`) is unchanged from the ZIP files; only the appearance and controls changed (modes abolished, past utterances dimmed, smooth scrolling, controls moved to the top). For protocol, the rebuilt result matched ChatGPT's ZIP byte for byte
+- On the same day, all four were rebuilt once more with the source of truth (commit 5122600) that groups the control buttons into three clusters by type and turns them into icons. At this time, the date of purpose_before_plan (originally "date unknown") was set to 2026-12-15, and the proviso in genesis saying "content review and permission are required before publication" was changed to "publication was checked and permitted by Kisaburo Yamada." Only these two places in `replay.json` were changed
+- The first prototype (memo) followed the same flow as the first half of genesis and used an old engine, so on 2026-12-15, at Kisaburo Yamada's discretion, it was taken down and deleted. It remains in the git history
+- Kisaburo Yamada's utterances are the original text; ChatGPT's utterances are edited summaries. This is not a complete export of the conversations
+- Kisaburo Yamada decided on publication on 2026-12-15 (wording such as "before publication" remaining in purpose_before_plan and elsewhere dates from when they were created)
