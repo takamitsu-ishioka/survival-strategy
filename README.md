@@ -313,6 +313,7 @@
       - ChatGPT との対話で生まれた。デモサイトは当初「利用者が仕事を持ち込める隔離実行環境」だったが、ヒトの観測「ユーザーのマシンじゃないから役に立たない」で棄却し、作業過程を流して要所で止めて解説する方式へ。AI 間連携基盤も棄却（ファイルはヒトが手で渡す）。ChatGPT の PLATON スキルが作った ZIP 3 本（genesis・memo・purpose_before_plan）を platon/ にそのまま収録。ヒトの判断: 3 本とも公開してよい（2026-12-15）。
       - 2026-12-15 採用: ヒトの判断（「A で」）で GitHub Pages を有効にし、公開した（main の / から配信）。訪問者はログインなしで https://takamitsu-ishioka.github.io/survival-strategy/platon/ から再生できる。4 ページと replay.js が HTTP 200 を返すことは確かめた。実ブラウザでの再生は Pages 上ではまだ見ていない（手元の index.html ではヒトが再生を確認済み）。比べて捨てた案: claude.ai の artifact の公開リンク（artifact は作成済みで非公開のまま）、clone して手元で開く（技術者向け）。後で考える案: starship.jp の VM に rsync で置き、自分のドメインにする。
       - 2026-12-15 採用: 非公開の artifact をヒトの指示で削除した。公開先は GitHub Pages に一本化。同日、4 本目「操作ボタンを逃がすな――PLATON自身を改良する」（ui_revision）を収録し、ChatGPT のスキルで直した操作部の並び（ボタンとシークバーを画面の上へ）を先の 3 本にも当てた（ヒトの判断「内容がずれてなければ OK」）。
+      - 2026-12-15 採用: PLATON の正本を GitHub の takamitsu-ishioka/platon に置いた（ChatGPT は書き込みが 403 のため、部品を ZIP で渡し Claude Code が反映。手順は platon の AGENTS.md）。5 本目「PLATONが自分自身を改良する――UIからAI間の交換プロトコルへ」を収録し、memo 以外の 4 本を正本のビルダー（555ca4e）で作り直した（データは不変、見た目と操作だけが新しい）。memo は replay.json が無く、復元は推測になるので作り直さない。保留: アフォーダンス間の暗黙の依存 4 件、ツールバーの並べ直し（ヒトの判断で保留のまま）。
   - **司令塔のあり方**（探索中）
     - **司令塔を Ghost に任せる**（棄却）
       - 2026-12-02 棄却: 参謀総長をヒトが務める形に修正した
