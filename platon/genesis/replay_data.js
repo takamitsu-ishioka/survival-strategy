@@ -1,7 +1,8 @@
 window.PLATON_EVENTS = [
   {
     "speaker": "山田",
-    "text": "自分デブ最優先デモサイト"
+    "text": "自分デブ最優先デモサイト",
+    "commentary": "（補足）JibunDev（自分デブ）は、山田が作っている環境。AI と相談しながら、自分の仕事の道具を自分で作れるようにする。"
   },
   {
     "speaker": "ChatGPT（要約）",
@@ -9,15 +10,18 @@ window.PLATON_EVENTS = [
   },
   {
     "speaker": "山田",
-    "text": "販促活動の本格始動は退職後\nそのまえは準備\nその最優先がデモサイト\n次がllintサーバー"
+    "text": "販促活動の本格始動は退職後\nそのまえは準備\nその最優先がデモサイト\n次がllintサーバー",
+    "commentary": "（補足）山田はこの時点で会社員で、近く会社を辞める予定。辞めた後に JibunDev を売り始めるつもりで、それまでは準備期間。llint は発言 52 を参照。"
   },
   {
     "speaker": "ChatGPT（要約）",
-    "text": "退職前は開発準備、退職後はActive CRM・Passive CRMの本格始動。デモサイトを優先し、LLintサーバーは次。"
+    "text": "退職前は開発準備、退職後はActive CRM・Passive CRMの本格始動。デモサイトを優先し、LLintサーバーは次。",
+    "commentary": "（補足）Active CRM は、こちらから見込み客に働きかける営業。Passive CRM は、記事やデモで見つけてもらう営業。"
   },
   {
     "speaker": "山田",
-    "text": "それまではチラシ配りはやらない\nメールで済む被認知工作はする\n求人応募どうしましょう？"
+    "text": "それまではチラシ配りはやらない\nメールで済む被認知工作はする\n求人応募どうしましょう？",
+    "commentary": "（補足）退職後に独立するか、どこかに勤めるかは未定。そのため求人への応募も並行して考えている。"
   },
   {
     "speaker": "ChatGPT（要約）",
@@ -211,7 +215,7 @@ window.PLATON_EVENTS = [
   {
     "speaker": "ChatGPT（要約）",
     "text": "PLATONはLLintのビューの一つ。独立した推論器ではない。LLintサーバー完成前でも作業ログを元に先行実装できる。",
-    "commentary": "位置づけ確定：LLintのビューの一つ。"
+    "commentary": "位置づけ確定：LLintのビューの一つ。（補足）LLint は、文書を命題のつながりに分解し、論理の飛躍・矛盾・足りない前提を見つける道具（山田が試作中）。"
   },
   {
     "speaker": "山田",

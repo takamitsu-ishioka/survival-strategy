@@ -4,16 +4,16 @@
 <nav><a href="#replay">動くビュー</a><a href="#memo">対話メモ</a><a href="#decision">決定事項</a></nav>
 <section id="replay"><h2>PLATON誕生からスキル化へ — 推論の動くビュー</h2><div class="player"><div class="controls"><fieldset class="box"><legend>解説</legend><label><input id="notes" type="checkbox" checked> 表示</label><label><input id="pause-at-note" type="checkbox" checked> 出たら一時停止</label></fieldset><fieldset class="box"><legend>速度</legend><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></fieldset></div><div class="controls"><span class="group"><button id="reset" title="先頭へ" aria-label="先頭へ">⏮︎</button></span><span class="group"><button id="play" title="再生" aria-label="再生">▶︎</button></span><span class="group"><button id="prev" title="1 つ戻る" aria-label="1 つ戻る">❮</button><button id="next" title="1 つ進む" aria-label="1 つ進む">❯</button></span><span id="count"></span></div><input id="seek" type="range" min="0" value="0" aria-label="再生位置"><div id="screen" tabindex="0" aria-label="対話の再生画面"></div><div id="bubble" hidden></div></div><noscript>再生にはJavaScriptが必要です。以下の静的対話メモはそのまま読めます。</noscript></section>
 <section id="decision"><h2>決定事項と棄却した枝</h2><ul><li>退職前：デモサイト最優先、次にLLintサーバー。メールによる被認知工作を行い、チラシ配りは退職後。</li><li>採用：普段の対話・作業ログを静的な動くビューとして表示し、要所で解説する。</li><li>棄却：デモ用任意コード実行環境、隔離・セッション管理・AI課金制御を含む動的バックエンド。利用者自身のマシンではないという目的上の問題。</li><li>棄却：AI間連携基盤。山田さんがログを添付し、ChatGPTがZIP化し、Claude Codeが展開・公開作業する。</li><li>定義：PLATON＝推論の動くビュー。LLintのビューの一つ。過去の回想は実ログと区別して掲載できる。</li><li>採用：オート、セミオート、手動、再生速度・解説表示・シークの選択。noteとの関係は静的ビューとして一般化する。</li><li>確認：最初のZIPを山田さんが実際に再生できた。再現性確保のために固定再生部品をスキル化し、登録後に検証を実施。</li><li>採用：ZIPとインライン試写に同一データとエンジンを再利用する。インラインの実ホスト描画は未確認。</li><li>方針：無償配布・山田喜三郎のクレジット。正式ライセンスと表示条件、公開サイト構造、LLintとの正式交換形式、具体的求人方針は未確定。</li></ul></section>
-<section id="memo"><h2>対話メモ（静的表示）</h2><section class="turn"><h3>山田</h3><p>自分デブ最優先デモサイト</p></section>
+<section id="memo"><h2>対話メモ（静的表示）</h2><section class="turn"><h3>山田</h3><p>自分デブ最優先デモサイト</p><h3>解説（追加注釈）</h3><p>（補足）JibunDev（自分デブ）は、山田が作っている環境。AI と相談しながら、自分の仕事の道具を自分で作れるようにする。</p></section>
 <section class="turn"><h3>ChatGPT（要約）</h3><p>デモサイトを最優先に。ユーザー自身の仕事を持ち込める公開実験場を最初は想定。隔離実行環境、AI利用料金、機密情報が課題。</p></section>
 <section class="turn"><h3>山田</h3><p>販促活動の本格始動は退職後
 そのまえは準備
 その最優先がデモサイト
-次がllintサーバー</p></section>
-<section class="turn"><h3>ChatGPT（要約）</h3><p>退職前は開発準備、退職後はActive CRM・Passive CRMの本格始動。デモサイトを優先し、LLintサーバーは次。</p></section>
+次がllintサーバー</p><h3>解説（追加注釈）</h3><p>（補足）山田はこの時点で会社員で、近く会社を辞める予定。辞めた後に JibunDev を売り始めるつもりで、それまでは準備期間。llint は発言 52 を参照。</p></section>
+<section class="turn"><h3>ChatGPT（要約）</h3><p>退職前は開発準備、退職後はActive CRM・Passive CRMの本格始動。デモサイトを優先し、LLintサーバーは次。</p><h3>解説（追加注釈）</h3><p>（補足）Active CRM は、こちらから見込み客に働きかける営業。Passive CRM は、記事やデモで見つけてもらう営業。</p></section>
 <section class="turn"><h3>山田</h3><p>それまではチラシ配りはやらない
 メールで済む被認知工作はする
-求人応募どうしましょう？</p></section>
+求人応募どうしましょう？</p><h3>解説（追加注釈）</h3><p>（補足）退職後に独立するか、どこかに勤めるかは未定。そのため求人への応募も並行して考えている。</p></section>
 <section class="turn"><h3>ChatGPT（要約）</h3><p>求人応募は厳選して継続する案。デモサイトは自営・就職のどちらにも効く。進路の分岐を遅らせる。週1〜2時間は提案であり未決定。</p></section>
 <section class="turn"><h3>山田</h3><p>「自分デブ」を検索すると、ダイエットの話が出てくる（笑）</p></section>
 <section class="turn"><h3>ChatGPT（要約）</h3><p>名前空間の衝突。JibunDev（自分デブ）の併記を提案。</p></section>
@@ -79,7 +79,7 @@ Claude：それを展開してアップロード</p></section>
 <section class="turn"><h3>山田</h3><p>PLATON=推論の「動くビュー」</p></section>
 <section class="turn"><h3>ChatGPT（要約）</h3><p>教育・伝達は用途であり定義ではない。モデルは記録、ビューは時間的展開。採用・棄却・前提変更・バックトラックも観測可能にする。</p><h3>解説（追加注釈）</h3><p>定義の変更：情報伝達システムではなく、推論の動くビュー。</p></section>
 <section class="turn"><h3>山田</h3><p>llintのビューのひとつ</p></section>
-<section class="turn"><h3>ChatGPT（要約）</h3><p>PLATONはLLintのビューの一つ。独立した推論器ではない。LLintサーバー完成前でも作業ログを元に先行実装できる。</p><h3>解説（追加注釈）</h3><p>位置づけ確定：LLintのビューの一つ。</p></section>
+<section class="turn"><h3>ChatGPT（要約）</h3><p>PLATONはLLintのビューの一つ。独立した推論器ではない。LLintサーバー完成前でも作業ログを元に先行実装できる。</p><h3>解説（追加注釈）</h3><p>位置づけ確定：LLintのビューの一つ。（補足）LLint は、文書を命題のつながりに分解し、論理の飛躍・矛盾・足りない前提を見つける道具（山田が試作中）。</p></section>
 <section class="turn"><h3>山田</h3><p>オートプレーもあり。</p></section>
 <section class="turn"><h3>ChatGPT（要約）</h3><p>オート、解説ポイントで停止するセミオート、手動。速度・解説表示も閲覧者が選ぶ。解説表示時間は文字数に比例させる案。</p></section>
 <section class="turn"><h3>山田</h3><p>ここまでの対話をメモとして残したい。とりあえずスタティックなhtmlにして部品とともに一本のzipにできますか？</p></section>
