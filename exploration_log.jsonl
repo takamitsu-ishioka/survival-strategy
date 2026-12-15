@@ -171,3 +171,8 @@
 {"ts": "2026-12-16", "op": "add", "id": "llint-odas-grok", "parent": "llint-odas", "title": "同じテーマを Twitter で調べる（Grok）"}
 {"ts": "2026-12-16", "op": "status", "id": "llint-odas-grok", "status": "abandoned", "reason": "標本が 12 月に固まり、表と一覧の数も合わず、年代の比較に使えない。投稿は 39 件中 38 件が実在した。弱かったのは標本の選び方と集計"}
 {"ts": "2026-12-16", "op": "status", "id": "llint-odas", "status": "open", "reason": "試作のスクリプトは 2 件で動作を確認。山田の指示で LLint の派生作業を先に終わらせるため、中断"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-odas-stance", "parent": "llint-odas", "title": "国会会議録から年代ごとに 30 件を無作為に選び、賛否と国内・国際を LLM 2 つで分類する試作", "note": "賛否の一致は 180 件中 144 件。一致した否定は 7 件。2010 年代からの増加は主に国際ルールの話で、国内は 2000 年代からほぼ横ばい（誤差は大きい）。規律から自律への移行の仮説は支持も棄却もできない"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-odas-stance", "status": "done", "reason": "3 段の部品が最後まで動いた。仮説を確かめるには、検索語ではなく「問題への対処を述べた発言」を集め直す必要がある"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-odas-article", "parent": "llint-odas", "title": "記事を Zenn で公開「統計は、AI に数えさせず、AI に読ませる」", "link": "https://zenn.dev/kisaburo_y/articles/on-demand-ad-hoc-statistics"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-odas-article", "status": "done", "reason": "山田の了承のあと公開した"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-odas", "status": "open", "reason": "記事で一区切り。次の候補は、言葉ではなく命題で数える（LLint の照合を使う）こと"}
