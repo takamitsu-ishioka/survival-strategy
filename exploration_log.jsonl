@@ -165,3 +165,9 @@
 {"ts": "2026-12-15", "op": "add", "id": "sales-showhn", "parent": "sales", "title": "PLATON を Hacker News の Show HN に出す（英語の画面と英語訳の記録 1 本）", "note": "PLATON の画面を lang で英語にもできるようにし（platon 0b0b05b）、『企画を持って行くな。目的を持って行け』の英語訳を公開した（platon/purpose_before_plan_en/）。英語版では 💢 を ! にした（英語圏では通じにくい）"}
 {"ts": "2026-12-15", "op": "status", "id": "sales-showhn", "status": "open", "reason": "HN のアカウント（KisaburoYamada）を作って投稿したが、新しい利用者の大量流入のため Show HN は一時的に制限中と出た。題から Show HN を外して出す抜け道は棄却。HN に参加して、数週間後に試す。投稿文の下書きは記憶にある"}
 {"ts": "2026-12-15", "op": "status", "id": "sales", "status": "open", "reason": "認知される作戦の探索はここでいったん休み（山田の判断）。ただし、何らかの反応（返事・問い合わせ・試用の報告など）があれば、それに応じて再開する。返事待ち: 小林さん・日本医事新報（12-25）、mu の ML（12-26）、論文の受領書（12-22）。次は LLint の実装に戻る"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-article-poc", "parent": "llint", "title": "PoC までの記事を Zenn で公開「論理 Lint を作ってみたら、設計が変わった」", "note": "旧記事（2026-10 の構想）は直さず「初期の構想」として残し、互いにリンクした。LLint の README と解説ページのリンクも更新", "link": "https://zenn.dev/kisaburo_y/articles/llint-design-changed-by-poc"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-article-poc", "status": "done", "reason": "山田の校閲のあと公開した"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-odas", "parent": "llint", "title": "On-Demand & Ad Hoc Statistics: 既にある言説から、問いが生まれたときに統計を作る（題材「ルール作り」）", "note": "ChatGPT が国会会議録を語彙で集計。「ルール作り」と「ルールづくり」の両方を含む発言は 2000 年代以降 1 件だけと確かめ、2010→2020 年代の増加は 2.44 倍ではなく約 1.1 倍と分かった。次は賛否を数える試作: 標本選び・集計はスクリプト、分類だけ LLM で独立に 2 回", "link": "https://chatgpt.com/share/6b21992e-1fb4-83e8-a514-78a9397b7564"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-odas-grok", "parent": "llint-odas", "title": "同じテーマを Twitter で調べる（Grok）"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-odas-grok", "status": "abandoned", "reason": "標本が 12 月に固まり、表と一覧の数も合わず、年代の比較に使えない。投稿は 39 件中 38 件が実在した。弱かったのは標本の選び方と集計"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-odas", "status": "open", "reason": "試作のスクリプトは 2 件で動作を確認。山田の指示で LLint の派生作業を先に終わらせるため、中断"}
