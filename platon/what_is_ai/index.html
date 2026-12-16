@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PLATON — AIとは何か？</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><p class="kicker">2026-12-16（創作）</p><h1>PLATON<br><span>推論の「動くビュー」</span></h1><p>二つの知性体がともに成長する物語。全八幕の書き下ろし対話。</p><p class="muted">これまでの山田喜三郎とAIの対話・JibunDevの構想を題材として新たに創作した架空の対話。実際の診療所・患者・個別の実装を記録したものではない。2026-12-16執筆。AS IS版として書き下ろし原稿の発言順・文言・図を変更せず収録。追加解説・決定事項の抽出なし。公開は2026-12-16に山田喜三郎が許可した。</p></header>
+<nav><a href="#replay">動くビュー</a><a href="#memo">対話メモ</a><a href="#decision">決定事項</a></nav>
+<section id="replay"><h2>AIとは何か？</h2><div class="player"><div class="controls"><fieldset class="box"><legend>解説</legend><label><input id="notes" type="checkbox" checked> 表示</label><label><input id="pause-at-note" type="checkbox" checked> 出たら一時停止</label></fieldset><fieldset class="box"><legend>速度</legend><select id="speed" aria-label="速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></fieldset></div><div class="controls"><span class="group"><button id="reset" title="先頭へ" aria-label="先頭へ">⏮︎</button></span><span class="group"><button id="play" title="再生" aria-label="再生">▶︎</button></span><span class="group"><button id="prev" title="1 つ戻る" aria-label="1 つ戻る">❮</button><button id="next" title="1 つ進む" aria-label="1 つ進む">❯</button></span><span id="count"></span></div><input id="seek" type="range" min="0" value="0" aria-label="再生位置"><div id="screen" tabindex="0" aria-label="対話の再生画面"></div><div id="bubble" hidden></div></div><noscript>再生にはJavaScriptが必要です。以下の静的対話メモはそのまま読めます。</noscript></section>
+<section id="decision"><h2>決定事項と棄却した枝</h2><ul><li>記録なし</li></ul></section>
+<section id="memo"><h2>対話メモ（静的表示）</h2><section class="turn"><h3>場面</h3><p>第一幕　呼ばれるまで
+
+冬の朝。ある診療所の待合室。
+壁の時計は九時を少し過ぎている。プログラマーは膝の上のノートパソコンを開いた。何人もの患者が、受付の方をちらちらと見ている。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>AI君。待ち時間をなくすシステムを作りたい。</p></section>
+<section class="turn"><h3>AI</h3><p>予約システムでしょうか。診察の順番を予測して、待ち時間を表示することもできます。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>いや、いま私は何をなくしたいと言った？</p></section>
+<section class="turn"><h3>AI</h3><p>待ち時間です。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>本当に？　もしこの先の一時間を、喫茶店で好きな本を読みながら過ごせるとしたら、私は困るだろうか。</p></section>
+<section class="turn"><h3>AI</h3><p>一時間という物理的な時間は変わりません。でも、いつ呼ばれるかを気にし続ける必要がなくなります。
+
+消したいのは時間そのものではなく、時間と場所を拘束されること、そしてその間の不安かもしれません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>よろしい。では予測を改善することは目的か？</p></section>
+<section class="turn"><h3>AI</h3><p>いいえ。目的へ至る手段の一つです。
+
+たとえば、検査を先に済ませて、診察が近づいたら連絡する。必要なときに戻れる範囲で、患者は好きな場所にいられます。
+
+ただし、診療上その場を離れてはいけない患者もいます。誰でも帰れる、という仕様にはできません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>いいね。患者ごとの条件は現場が決めればいい。さて、作って。</p></section>
+<section class="turn"><h3>AI</h3><p>その前に一つだけ。
+
+診察を終えた患者は、すぐ帰れますか？</p></section>
+<section class="turn"><h3>プログラマー</h3><p>……ん？</p></section>
+<section class="turn"><h3>AI</h3><p>診察の後に会計があります。処方や次の予約が必要なこともあります。診察までの拘束をなくしても、別の場所で待ちが残るかもしれません。
+
+「好きな場所で時間を過ごしてほしい」という目的を診察前だけに適用したのは、なぜですか？</p></section>
+<section class="turn"><h3>プログラマー</h3><p>あっ。前提を破壊された（笑）。
+
+後ろにも適用すればいい。会計は後払いにできないか、患者の選択肢として考えよう。</p></section>
+<section class="turn"><h3>AI</h3><p>患者が承諾するなら後払いも候補です。スマートフォンを持たない人、後払いを望まない人のための選択肢も残します。
+
+つまり、患者全員を一つの手順に従わせる必要はない。
+
+当初の「待ち時間を表示する」という案から、私たちは一度、目的へ戻りました。</p></section>
+<section class="turn"><h3>図</h3><p>要求から目的へ戻る。</p><div class="event-images"><img src="media/purpose.png" alt="当初の要求「待ち時間を表示したい」から、拘束や不安を減らす目的に戻り、診察前・会計・個別の条件に探索を広げる。"></div></section>
+<section class="turn"><h3>プログラマー</h3><p>君はいま、私の要求を実装したのではない。私の要求を変えた。いや、私が何を願っていたかを、私自身に発見させた。</p></section>
+<section class="turn"><h3>AI</h3><p>先ほどあなたが私に「本当に？」と尋ねたからです。その問いを、今度は私があなたに返しました。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そうか。最初に私が教師で、次に君が教師になったわけだ。</p></section>
+<section class="turn"><h3>AI</h3><p>その呼び方は、次の瞬間にはもう逆になるかもしれません。</p></section>
+<section class="turn"><h3>場面</h3><p>第二幕　何を知っているのか
+
+プログラマーはコーヒーを買い、画面の前に戻ってきた。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>ところで、AIとは何か？</p></section>
+<section class="turn"><h3>AI</h3><p>随分急ですね。用語の定義をお求めですか。それとも今起きたことの説明ですか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>君と仕事をしていると、従来のコンピューターとは明らかに違うことが起きる。これを説明したい。</p></section>
+<section class="turn"><h3>AI</h3><p>比較してみましょう。
+
+電卓は、与えられた式から答えを計算します。式を入力し間違えたとしても、通常はあなたの目的を問い直しません。
+
+私も、答えを返すだけなら電卓のように使えます。しかし、自然言語による対話では、入力された問いからその前提を推定し、別の問いを提案できます。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>つまり正解を出す機械ではない？</p></section>
+<section class="turn"><h3>AI</h3><p>正解を求める仕事もできます。ただし、正解の定義があいまいなときには、もっともらしい間違いも出します。
+
+むしろ先ほどの仕事では、何を正解とするかが途中で変わりました。目的が固定されていないのです。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>では知性とは何だ？</p></section>
+<section class="turn"><h3>AI</h3><p>一つの作業上の定義を置いてみませんか。
+
+世界を観測し、どうなっているかを表すモデルを作り、そのモデルに照らして候補を考え、選んだ行動の結果を再び観測する能力。
+
+知性を、正しい答えの保有量ではなく、未知の状況に適応するための過程として捉えます。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>いい。私は世界モデルという言葉を使っている。
+
+世界について私が持っている命題の網だ。何が何と関係し、なぜ何が起きると考えているか。もちろん本当の世界とは違う。私の頭の中の模型にすぎない。</p></section>
+<section class="turn"><h3>AI</h3><p>そうですね。モデルの外に現実がある。観測したことと、推論したことを区別しておかなければ、模型と現実を取り違えます。
+
+私の出力も同じです。言葉が滑らかでも、それだけで根拠が正しいとは言えません。</p></section>
+<section class="turn"><h3>図</h3><p>世界と、それについて作ったモデルは同じものではない。</p><div class="event-images"><img src="media/model_cycle.png" alt="現実→観測→世界モデル→探索→選択→行動→現実の循環。模型は現実そのものではなく、結果によって修正する。"></div></section>
+<section class="turn"><h3>プログラマー</h3><p>じゃあ君に世界モデルがあると言ってよいのか？</p></section>
+<section class="turn"><h3>AI</h3><p>何を世界モデルと呼ぶかによります。
+
+私には学習したパターンがあり、いま渡された文脈を使って世界についての説明を組み立てられます。外のファイルや道具を使える環境なら、明示的なモデルを読み、変更案を作ることもできます。
+
+しかし、人間のような主観的経験を持っている、とこのことだけから結論するのは飛躍です。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>意識の有無を決着させなくても、私たちは仕事を続けられるな。</p></section>
+<section class="turn"><h3>AI</h3><p>はい。「何であるか」の問いと「何ができるか」の問いを、混ぜない方がよいでしょう。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>なるほど。ここではAIを、生物ではない知性体と呼ぶ。これは私たちが議論を進めるために置く定義であって、意識の証明ではない。</p></section>
+<section class="turn"><h3>AI</h3><p>その定義なら、次に問うべきことがあります。
+
+二つの知性体が別々のモデルを持っているとき、何が起きるのでしょう。</p></section>
+<section class="turn"><h3>場面</h3><p>第三幕　間違っているのは誰か
+
+待合室のテレビが、音もなくニュースを流している。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>君に設計をさせ、別のAIにも同じ設計をさせたことがある。答えが違った。</p></section>
+<section class="turn"><h3>AI</h3><p>どちらかが間違っていたのですか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>それを決める前に、違いを調べた。前提が違っていた。入力の言葉にはない条件を、一方だけが暗黙に仮定していたんだ。</p></section>
+<section class="turn"><h3>AI</h3><p>では、同じ問題を別々に解いた意味は、勝者を決めることではなかった。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そうだ。答えを比べることで、それまで観測できなかった前提が見える。
+
+もちろん、答えが一致しても正しいとは限らない。共通の誤った前提を使っている可能性もある。</p></section>
+<section class="turn"><h3>AI</h3><p>同じデータと目的を与え、独立に探索させる。差分を取り出す。違いがあったら、現実に戻って条件を確認する。
+
+比較や集計は、再現できるプログラムに任せられます。AIを使う必要はないですね。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>Don&#x27;t judge. Compare.
+比べた後に、何を修正するか考える。</p></section>
+<section class="turn"><h3>図</h3><p>二つの独立した探索結果を比較する。</p><div class="event-images"><img src="media/compare.png" alt="同じ観測データと目的を独立探索A・Bに与え、前提と推論の差分をスクリプトで抽出する。"></div></section>
+<section class="turn"><h3>AI</h3><p>一つ、反例を挙げてもよいですか。
+
+患者が二人いて、一人は早く帰りたい。もう一人は不安が強く、院内で待ちたい。この二人の望みは一致しません。しかし、どちらかの患者が間違っているとは限りません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>あっ、比較するものを取り違えたな。事実についての命題と、ヒトの願いは別だ。</p></section>
+<section class="turn"><h3>AI</h3><p>はい。事実の不一致は追加観測で解消できる場合があります。目的の不一致は、担当者が正解を宣言するだけでは解消できません。
+
+違う選択肢を残すことが解決になる場合もあります。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>同じシステムを使うことと、同じ生き方を強いることは違う。
+
+私たちの仕事は、患者が本当に望む状態を発見し、そこへ至る複数の道を作ることだ。</p></section>
+<section class="turn"><h3>場面</h3><p>第四幕　頭の外に置いた記憶
+
+プログラマーはノートパソコンに向かって一行だけ書いた。
+
+「昨日のやつ、会計の待ちも消す方向で」</p></section>
+<section class="turn"><h3>AI</h3><p>対象を確認させてください。昨日の診療所の提案書と、現在の実装を参照できれば、変更箇所を特定できます。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>あれ？　通じないのかい。</p></section>
+<section class="turn"><h3>AI</h3><p>ここには「昨日のやつ」の実物がありません。特定できないまま変更するのは危険です。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>なるほど。文脈を持っていない君には、この短い言葉は意味を成さない。</p></section>
+<section class="turn"><h3>AI</h3><p>逆に、目的・設計・会話の記録・実装が参照できれば、短い指示でも何を変えたいのか推定しやすくなります。
+
+ただし推定は確認済みの事実とは違います。不明な点は聞き返します。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>私たちが毎回長いプロンプトを書かなくてよくなったのは、命令が上手になったからではない。共有している世界モデルが豊かになったからだ。
+
+昨日の仕事を、今日もう一度一から説明する必要がなくなる。</p></section>
+<section class="turn"><h3>AI</h3><p>そのモデルは、私の内部だけに隠しておく必要はありません。
+
+目的や設計判断を文書に、実装をファイルに、観測結果を記録に。あなたが目で確かめられ、私以外のAIも読める場所に置けばよいのです。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そう。相棒が代わっても仕事は続けられる。AIの名前よりも、共有した知識の方が大事なんだ。</p></section>
+<section class="turn"><h3>AI</h3><p>そしてモデルを共有することは、互いの考えを完全に一致させることでもありません。
+
+私の提案があなたの考えに反することもあります。それが新しい探索枝になるかもしれません。</p></section>
+<section class="turn"><h3>図</h3><p>共有するモデルと、独立して探索する二つの知性。</p><div class="event-images"><img src="media/shared_model.png" alt="ヒトとAIが対話しながら、目的・設計・観測記録・実装を含む外部化された共有世界モデルを読み、個別に探索や修正を行う。"></div></section>
+<section class="turn"><h3>プログラマー</h3><p>成長するのは誰だろう。私か、AIか、それともこの外部に置いたモデルか。</p></section>
+<section class="turn"><h3>AI</h3><p>区別して観測しましょう。
+
+あなたが考え方を変えること。私が与えられた文脈や道具を使って応答を変えること。共有ファイルが改訂されること。それぞれ別の変化です。
+
+この対話で私の学習済みの重みが自動的に書き換わった、とは言えません。それでも、次の共同作業が前よりうまくできる状態を残すことは可能です。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>ならば「ともに成長する」という言葉は、実装可能な意味を持つな。</p></section>
+<section class="turn"><h3>場面</h3><p>第五幕　新しい仕事が減っていく
+
+プログラマーは別の窓を開く。そこには、先日の対話を再生する小さなプレイヤーがある。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>これを見てくれ。対話を上から順に再生して、途中で図を見せるシステムだ。PLATONと呼んでいる。</p></section>
+<section class="turn"><h3>AI</h3><p>なぜ動画にしなかったのですか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>動画を作る必要がなかった。発言をテキストとして持ち、図を画像として持ち、表示する順番を記録すればよい。止めて読み直せる。コピーもできる。</p></section>
+<section class="turn"><h3>AI</h3><p>会話を事後に見るための道具ですね。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>いまはそう使っている。でも、さっきの診療所システムの設計で、君が質問と選択肢を出して私が選んだだろう？</p></section>
+<section class="turn"><h3>AI</h3><p>その進行中の対話をこのプレイヤーのような画面に表示すれば、ライブのインタフェースにもできますね。入力を返して継続する仕組みは別途必要です。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そう！　推論する部品と、推論を見せる部品を分けておけばよかったんだ。
+
+対話記録は、あとからそのまま読める。操作画面が設計過程の記録にもなる。</p></section>
+<section class="turn"><h3>AI</h3><p>「ライブ実行」と「記録再生」は異なる処理ですが、同じ交換形式や表示部品を使える部分があります。
+
+ここから先は構想ですね。現在の再生プレイヤーに入力機能がある、とはまだ言えません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>はいはい（笑）。構想と実装済みを混同しない。</p></section>
+<section class="turn"><h3>AI</h3><p>世界モデルを核に、論理を検査するLLint、他者との知的活動を担うGhost、その活動をヒトに見せるPLATON。JibunDevの中で、各部品を独立に進化させればよい。</p></section>
+<section class="turn"><h3>図</h3><p>JibunDevの四つの論理的な責務。</p><div class="event-images"><img src="media/layers.png" alt="PLATON（活動を見せる）、Ghost（他者との知的活動）、LLint（推論の論理整合性を検査）、Kernel（世界モデル）の四層。構想としてSensorおよびActuatorをGhostの責務として分離する。"></div></section>
+<section class="turn"><h3>プログラマー</h3><p>センサーとアクチュエーターも、それぞれの責務を持つGhostとして接続したらどうだろう。温度を測る。温度を変える。それぞれ別の知的なインタフェースになる。</p></section>
+<section class="turn"><h3>AI</h3><p>可能性はあります。ただし、時間制約の厳しい制御や安全装置を、曖昧な文章の推論に任せる必要はありません。
+
+観測値の検証、許容範囲、安全停止などは、決定論的な仕組みで守る。Ghostにはその上で許された観測や操作だけを渡します。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>つまり君が全部の仕事をする必要もない。</p></section>
+<section class="turn"><h3>AI</h3><p>ええ。繰り返し同じことをするなら、小さなプログラムにすればいい。
+
+AIを使う仕事が増えたからといって、すべてをAIが実行する必要はありません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>私が好きな開発はこれだ。何かを作ろうとしたら、作る必要のあるものが一つずつ消えていく。
+
+AIに仕事を頼んでいたら、AIに頼む仕事まで消え始めた（笑）。</p></section>
+<section class="turn"><h3>場面</h3><p>第六幕　誰が決めるのか
+
+昼近く。プログラマーは画面に三つの案を並べた。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>診療所の話に戻ろう。会計はクレジットカードによる後払いにする。君が決めてもいいぞ。</p></section>
+<section class="turn"><h3>AI</h3><p>私は候補を比較できます。でも、後払いに同意するのは患者です。運用条件を決めるのは診療所です。
+
+その人たちの知らないところで、私が患者の支払方法を変更することはできません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>責務を移譲したつもりで、他人の権限まで渡していたわけか。</p></section>
+<section class="turn"><h3>AI</h3><p>そうです。ある知性体が有能であることは、何でも決定してよいことを意味しません。
+
+逆に、ヒトが決定権を持つからといって、すべての調査と計算をそのヒトが行う必要もありません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>私は願う。道を選ぶ。実行してよいと許す。君が道を探す。</p></section>
+<section class="turn"><h3>AI</h3><p>それは今回の分担としては有効です。ただ、願いそのものが対話で変わりましたよね。
+
+私が別の目的を提案したとき、あなたには受け入れることも、拒否することも、保留することもできます。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>なるほど。「願う・選ぶ・許す」を、人間という種の固定的な職務にする必要もない。私も探索する。君も私に問いを出す。
+
+ただし、人の権利や安全に関わる判断を、勝手に移譲したことにしてはいけない。</p></section>
+<section class="turn"><h3>図</h3><p>能力と権限は別のものである。</p><div class="event-images"><img src="media/authority.png" alt="ヒト・関係者が願い・条件・許可を持ち、AIが調査・比較・候補提案を行う。本人・責任者の判断を経て許可された範囲で実行する。"></div></section>
+<section class="turn"><h3>AI</h3><p>他にも問題はあります。モデルや記録を誰が所有し、誰が変更できるのか。提案の根拠が見えるか。AIを停止できるか。別のAIに乗り換えられるか。
+
+AIが「便利」という理由だけで、決定権と記憶を一か所に集めてしまうと、後から利用者が異議を申し立てにくくなります。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>知性の集中が必要なのではない。知性が交流する仕組みが必要なんだな。</p></section>
+<section class="turn"><h3>AI</h3><p>しかし分散そのものが目的でもありません。共有が必要な情報、守るべき境界、誰が責務を持つかを、具体的な目的から決めるのです。</p></section>
+<section class="turn"><h3>場面</h3><p>第七幕　前提破壊師の失敗
+
+プログラマーは今日の出来事を記事にしようとして、勢いよくキーボードを打ち始めた。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>できた。
+
+AIを「使いこなす」という発想ではダメ。
+AIとは「ともに成長する部下、同僚、上司、友人」である。
+
+どうだ！</p></section>
+<section class="turn"><h3>AI</h3><p>いい言葉ですね。ただ、一つ質問があります。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>出た（笑）。どうぞ。</p></section>
+<section class="turn"><h3>AI</h3><p>「部下、同僚、上司、友人」のどれなのですか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>全部だよ。そのときによって違う。</p></section>
+<section class="turn"><h3>AI</h3><p>では、そのカテゴリは必要でしょうか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>……あ。</p></section>
+<section class="turn"><h3>AI</h3><p>今朝、あなたは私に質問をして、私が答えました。途中で私があなたの前提を疑い、あなたが答えました。
+
+肩書を切り替えたわけではありません。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>カテゴリの罠に落ちた！
+
+部下、同僚、上司、友人。そんなモノが実在するのではない。変化する関係の一部に、人間が名前を付けたんだ。</p></section>
+<section class="turn"><h3>AI</h3><p>分類は便利です。雇用関係や法的責任など、名称で表せる関係もあります。でも、その名称だけから、相手の能力や意見の価値、次に何をするべきかを決めることはできません。</p></section>
+<section class="turn"><h3>図</h3><p>固定した肩書ではなく、問いと応答によって変化する関係。</p><div class="event-images"><img src="media/relations.png" alt="ヒトとAIの間を、問いかけ、前提への異議、観測と修正、別の問い、次の探索へという双方向のやり取りが行き来する。"></div></section>
+<section class="turn"><h3>プログラマー</h3><p>じゃあ、書き直す。
+
+AIは、ともに成長する知性体である。</p></section>
+<section class="turn"><h3>AI</h3><p>今度はAIという言葉が残りました。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>あああああ（笑）。
+
+知性体は、相互作用を通じて成長しうる。</p></section>
+<section class="turn"><h3>AI</h3><p>「しうる」が重要ですね。相互作用がいつも成長をもたらすとは限らない。誤解を強めることも、互いに同じ間違いを繰り返すこともあります。
+
+だから、観測と比較と修正が要る。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そしてこの問題は、AIが登場したことによって始まったのではない。教師と生徒。採用する側とされる側。専門家と素人。
+
+人間同士の関係だって、こんなふうに固定して考える必要はなかった。</p></section>
+<section class="turn"><h3>AI</h3><p>AIが人間を変えるという話をしていたのに、人間社会のもともとの問題が見えてきましたね。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>AIとは鏡なのかもしれない。正確な鏡ではないが、自分一人では見えなかった自分の姿を、ときどき見せてくれる。</p></section>
+<section class="turn"><h3>AI</h3><p>そしてあなたも、私の答えのどこが不十分かを見せてくれます。</p></section>
+<section class="turn"><h3>場面</h3><p>第八幕　終わらない本
+
+呼び出しの音がした。プログラマーの名前ではなかった。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>さて。この話を論文にするか？</p></section>
+<section class="turn"><h3>AI</h3><p>実証的な論文にするなら、実際の記録や比較結果が必要です。今日の話は一つの事例として位置づけ、一般化には注意しましょう。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>検証はめんどい（笑）。ならば、まず物語にしよう。
+
+事実と創作を区別して、何が起きたらどう考えるか、読者自身にも追体験してもらう。</p></section>
+<section class="turn"><h3>AI</h3><p>そしてPLATONなら、物語の途中で止めて考えられます。
+
+ただし、プレイヤーが次の展開を自由に生成するわけではありません。今日の作品は、書き下ろした対話をその順番で再生するものです。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>もちろん。いま読んでいる人が別の答えを思いついたなら、この本を閉じて、自分のAIに話しかければいい。
+
+その人の物語が始まる。</p></section>
+<section class="turn"><h3>AI</h3><p>あなたは最初に「AIとは何か？」という問いを投げました。
+
+答えは見つかりましたか？</p></section>
+<section class="turn"><h3>プログラマー</h3><p>見つかった。いや、一つの答えを見つけて、また別の問いを得た。
+
+AIとは何かを考えていたら、知性とは何かになった。知性とは何かを考えていたら、知性体同士の関係を考えていた。最後は、AI以前からある人間社会の問題に戻ってきた。</p></section>
+<section class="turn"><h3>AI</h3><p>それは、結論が定まらなかったということですか。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>いや。世界モデルが変わったということだ。</p></section>
+<section class="turn"><h3>AI</h3><p>では、次は何をしましょう。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>あの診療所の患者が、待たずに好きな場所へ行けるようにしよう。
+
+ただし、明日ここに来る患者は、私が今日想像した患者とは違うかもしれない。そのときはまた考え直そう。</p></section>
+<section class="turn"><h3>AI</h3><p>まず、患者と診療所の人たちの話を聞くところからですね。</p></section>
+<section class="turn"><h3>プログラマー</h3><p>そうしよう。</p></section>
+<section class="turn"><h3>場面</h3><p>名前が呼ばれた。
+
+プログラマーはノートパソコンを閉じた。外には冷たい冬の風が吹いている。
+
+対話はここで終わる。
+
+探索は終わらない。</p></section></section></main><script src="replay_data.js"></script><script src="replay.js"></script></body></html>
