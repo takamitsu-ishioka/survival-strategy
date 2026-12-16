@@ -176,3 +176,13 @@
 {"ts": "2026-12-16", "op": "add", "id": "llint-odas-article", "parent": "llint-odas", "title": "記事を Zenn で公開「統計は、AI に数えさせず、AI に読ませる」", "link": "https://zenn.dev/kisaburo_y/articles/on-demand-ad-hoc-statistics"}
 {"ts": "2026-12-16", "op": "status", "id": "llint-odas-article", "status": "done", "reason": "山田の了承のあと公開した"}
 {"ts": "2026-12-16", "op": "status", "id": "llint-odas", "status": "open", "reason": "記事で一区切り。次の候補は、言葉ではなく命題で数える（LLint の照合を使う）こと"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-full-spec", "parent": "llint", "title": "LLint をフルスペックにする（山田が承認した 8 項目）", "note": "導けるかの判定を検査器につなぐ／食い違う答えを見つける／事実に条件を付ける／読み方も yes/no／同じ意味の文をまとめる／記事 082 以外でも通す（論文の草稿 6.1 節）／結果を 1 枚に／接続の言葉が無い推論も拾う"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-fs-rule-question", "parent": "llint-full-spec", "title": "足りない前提の候補を見せ、一般に成り立つかをヒトに判断させる画面"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-fs-rule-question", "status": "abandoned", "reason": "山田の指摘「まだ認知負荷が高い。規則を提示してヒトに判断させるのではなく、yes/no で答えられる質問をする」。llint-fs-yesno に作り替えた"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-fs-yesno", "parent": "llint-full-spec", "title": "前提を、経験で答えられる yes/no の質問（反例はあるか）に直して聞く"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-fs-yesno", "status": "done", "reason": "論文の草稿 6.1 節を山田が最後まで通し、3 つの主張のうち 2 つを弱めて書き直した"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-fs-speed", "parent": "llint-full-spec", "title": "待ち時間を減らす"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-fs-speed", "status": "done", "reason": "C++ への書き換え・答えの早期打ち切り・1 回にまとめて聞く案は捨てた。時間のほとんどは LLM の返事待ちで、打ち切りは割れた答えの情報を、まとめ聞きは答えの独立を失うため。次の質問の先読みと、裏での問い直しにした（答えてから次の画面まで 21 秒 → ほぼ 0〜数秒）"}
+{"ts": "2026-12-16", "op": "add", "id": "llint-fs-meaning-check", "parent": "llint-full-spec", "title": "飛躍と矛盾を、文の近さでなく 2 つのモデルの判定で挙げる検査器"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-fs-meaning-check", "status": "done", "reason": "記事 082 で、近さの版が検査できなかった推論も検査し、近さの版に無い矛盾を 1 件見つけた。矛盾のしきい値は見本の誤報を見て決めたので、ほかの文書では未確認"}
+{"ts": "2026-12-16", "op": "status", "id": "llint-full-spec", "status": "done", "reason": "8 項目と、自分で書いた答えを事実の文に整える機能が揃った。次は、文章の目的まで戻る別の道具の試作"}
