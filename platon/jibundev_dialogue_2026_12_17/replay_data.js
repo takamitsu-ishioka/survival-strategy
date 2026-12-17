@@ -972,11 +972,6 @@ window.PLATON_EVENTS = [
   {
     "speaker": "（制作の記録。発言ではない）",
     "text": "この PLATON インスタンスの作成に要した時間：約 58 分",
-    "images": [
-      {
-        "src": "media/time.svg",
-        "alt": "この PLATON インスタンスの作成に要した時間：約 58 分"
-      }
-    ]
+    "strong": true
   }
 ];
