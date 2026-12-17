@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- 外との通信をブラウザーに禁じる。入れた内容はこの端末の中にだけ残る -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>今日の薬（試作品）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#222;font:18px/1.6 system-ui,"Noto Sans CJK JP",sans-serif}
+main{max-width:620px;margin:0 auto;padding:0 14px 40px}
+.trial{background:#b23a48;color:#fff;font-weight:bold;text-align:center;padding:8px 14px;font-size:15px}
+h1{font-size:28px;margin:16px 0 0}
+h2{font-size:20px;margin:28px 0 8px;border-left:5px solid #2a6f97;padding-left:10px}
+.days{margin:6px 0 10px}
+.slot{background:#fff;border:1px solid #ccc;border-radius:10px;padding:10px 12px;margin:10px 0}
+.slot h3{margin:0 0 4px;font-size:22px}
+.slot h3 small{font-size:14px;font-weight:normal;color:#555}
+button{font:inherit;border:2px solid #2a6f97;background:#fff;color:#1d5474;border-radius:10px;padding:8px 14px;min-height:48px}
+button.dose{display:block;width:100%;text-align:left;margin:8px 0;border-color:#555;color:#222}
+button.dose b{font-size:20px}
+button.dose span{display:block;font-size:15px;color:#555}
+button.dose.done{background:#dcefd9;border-color:#2e7d32}
+button.dose.done span{color:#1b5e20;font-weight:bold}
+button.dose.unknown{background:#fff3cd;border-color:#9a6b00}
+button.dose.unknown span{color:#6b4a00;font-weight:bold}
+.warn{border:3px solid #b23a48;background:#fff;border-radius:10px;padding:12px 14px;margin:20px 0}
+.warn b{color:#b23a48;font-size:21px}
+.warn a{display:block;margin-top:8px;font-size:20px;color:#1d5474}
+label{display:block;margin:8px 0;font-size:15px}
+input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8px;background:#fff;color:#222}
+.med{background:#fff;border:1px solid #ccc;border-radius:10px;padding:8px 12px;margin:10px 0}
+.note{font-size:15px;color:#555}
+.err{color:#b23a48;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="trial">試作品です。意見をもらうためのもので、本物の薬の管理には使わないでください</div>
+<main>
+<h1 id="title">今日の薬</h1>
+<div class="days"><button id="prev" type="button">前の日</button> <button id="next" type="button">次の日</button></div>
+<p class="note">飲んだら<b>すぐ</b>、その薬を押します。押した時刻が残ります。間違えたら、もう一度押すと取り消せます。</p>
+<div id="slots"></div>
+<div class="warn"><b>迷ったら、飲み足さずに電話。</b><br>
+印が無いのは「飲んでいない」ではなく「分からない」です。遅れたときも、2 回飲んだかもしれないときも、自分で決めずに聞いてください。
+<div id="phones"></div></div>
+
+<h2>薬と時刻</h2>
+<p class="note">最初に入っている薬 A・B・C は架空です。試しに書き換えられます。時刻は、医師や薬剤師に決めてもらったものを書き写します。このアプリは「次は何時」を計算しません。お知らせの音も鳴りません。</p>
+<button id="edit" type="button">書き換えてみる</button>
+<div id="editor" hidden></div>
+
+<h2>意見を聞かせてください</h2>
+<ol>
+<li>大変だったころ、これがあったら使いましたか？</li>
+<li>いちばん足りないものは何ですか？</li>
+<li>どこで、押すのをやめると思いますか？</li>
+</ol>
+<p class="note">返事は、この URL を受け取ったところへお願いします。</p>
+
+<h2>入れた内容の行き先</h2>
+<p class="note">どこにも送りません。この端末のブラウザーの中にだけ残り、作った人にも見えません。ブラウザーの都合で消えることがあります。</p>
+<button id="erase" type="button">全部消して、最初に戻す</button>
+</main>
+<script>
+(function (root) {
+  "use strict";
+  var DAY_START = 4; // 朝 4 時までは前の日の分とする。夜中 0 時の薬を、寝る日の画面で押せるように
+  var LATE_MINUTES = 60; // 予定をこれだけ過ぎて記録が無ければ「分からない」と出す
+
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function dayKey(date) {
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours() - DAY_START, date.getMinutes());
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  }
+  function shiftDay(key, n) {
+    var p = key.split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2] + n, 12);
+    return d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  }
+  function order(time) { // DAY_START から数えた分
+    var p = time.split(":");
+    return ((+p[0] - DAY_START + 24) % 24) * 60 + +p[1];
+  }
+  function parseTimes(text) { // 読めないものが 1 つでもあれば null
+    var half = text.replace(/[０-９：]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    var parts = half.split(/[\s,、，]+/), seen = {}, out = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(parts[i]);
+      if (!m) return null;
+      var t = two(+m[1]) + ":" + m[2];
+      if (!seen[t]) { seen[t] = true; out.push(t); }
+    }
+    return out.length ? out.sort(function (a, b) { return order(a) - order(b); }) : null;
+  }
+  function slotsOf(meds) {
+    var by = {}, times = [];
+    meds.forEach(function (m) {
+      m.times.forEach(function (t) {
+        if (!by[t]) { by[t] = []; times.push(t); }
+        by[t].push(m);
+      });
+    });
+    times.sort(function (a, b) { return order(a) - order(b); });
+    return times.map(function (t) { return { time: t, meds: by[t] }; });
+  }
+  function stateOf(record, day, time, now) { // done / unknown / wait
+    if (record) return "done";
+    var today = dayKey(now);
+    if (day < today) return "unknown";
+    if (day > today) return "wait";
+    return order(two(now.getHours()) + ":" + two(now.getMinutes())) >= order(time) + LATE_MINUTES ? "unknown" : "wait";
+  }
+  function initial() {
+    return {
+      next: 4,
+      meds: [
+        { id: 1, name: "薬 A（架空）", look: "白・丸　1 錠", times: ["06:00", "12:00", "18:00", "00:00"] },
+        { id: 2, name: "薬 B（架空）", look: "黄・カプセル　1 つ", times: ["06:00", "14:00", "22:00"] },
+        { id: 3, name: "薬 C（架空）", look: "桃・細長い　1 錠", times: ["06:00", "16:00"] }
+      ],
+      phones: { pharmacy: "", night: "" },
+      taken: {}
+    };
+  }
+  var logic = { dayKey: dayKey, shiftDay: shiftDay, order: order, parseTimes: parseTimes, slotsOf: slotsOf, stateOf: stateOf, initial: initial };
+  if (typeof document === "undefined") { root.logic = logic; return; }
+
+  var KEY = "medicine_day_trial_v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var data, shown = dayKey(new Date()), current = shown;
+
+  function load() {
+    try { data = JSON.parse(localStorage.getItem(KEY)) || initial(); } catch (e) { data = initial(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+    catch (e) { alert("この端末では記録を残せません。画面を閉じると消えます。"); return false; }
+  }
+  function add(parent, tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text) n.textContent = text;
+    if (cls) n.className = cls;
+    parent.appendChild(n);
+    return n;
+  }
+  function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function part(time) {
+    var h = +time.slice(0, 2);
+    return h < DAY_START ? "夜中" : h < 11 ? "朝" : h < 16 ? "昼" : h < 19 ? "夕" : "夜";
+  }
+
+  function press(id, time) {
+    var key = id + "@" + time, day = data.taken[shown] || (data.taken[shown] = {});
+    if (day[key]) {
+      if (confirm("「" + day[key] + " に飲んだ」の印を取り消しますか？\n\n実際に飲んだのなら、取り消さないでください。")) delete day[key];
+    } else {
+      if (shown !== dayKey(new Date()) && !confirm("今日ではない日です。この日の分として印を付けますか？")) return;
+      var now = new Date();
+      day[key] = (now.getMonth() + 1) + "/" + now.getDate() + " " + now.getHours() + ":" + two(now.getMinutes());
+    }
+    save();
+    draw();
+  }
+  function draw() {
+    var now = new Date(), p = shown.split("-"), box = $("slots"), record = data.taken[shown] || {};
+    var week = "日月火水木金土".charAt(new Date(+p[0], +p[1] - 1, +p[2], 12).getDay());
+    $("title").textContent = (shown === dayKey(now) ? "今日の薬　" : "薬の記録　") + +p[1] + "月" + +p[2] + "日（" + week + "）";
+    $("next").disabled = shown >= dayKey(now);
+    clear(box);
+    slotsOf(data.meds).forEach(function (slot) {
+      var s = add(box, "div", "", "slot"), h = add(s, "h3", part(slot.time) + " " + slot.time.replace(/^0/, ""));
+      if (+slot.time.slice(0, 2) < DAY_START) add(h, "small", "　寝る日の分");
+      slot.meds.forEach(function (m) {
+        var got = record[m.id + "@" + slot.time], st = stateOf(got, shown, slot.time, now);
+        var b = add(s, "button", "", "dose " + st);
+        b.type = "button";
+        add(b, "b", m.name);
+        add(b, "span", m.look);
+        add(b, "span", st === "done" ? "✔ 飲んだ（" + got + " に押した）" : st === "unknown" ? "？ 記録なし。飲んだかどうか分からない" : "飲んだら押す");
+        b.onclick = function () { press(m.id, slot.time); };
+      });
+    });
+    var ph = $("phones");
+    clear(ph);
+    [["薬局", data.phones.pharmacy], ["夜間", data.phones.night]].forEach(function (x) {
+      var digits = x[1].replace(/[^0-9+]/g, "");
+      if (digits) { var a = add(ph, "a", x[0] + "に電話　" + x[1]); a.href = "tel:" + digits; }
+      else add(ph, "div", x[0] + "の電話番号：まだ入っていません", "note");
+    });
+  }
+  function field(parent, label, value) {
+    var l = add(parent, "label", label), i = add(l, "input");
+    i.value = value;
+    return i;
+  }
+  function openEditor() {
+    var box = $("editor"), rows = [];
+    clear(box);
+    function row(m) {
+      var d = add(box, "div", "", "med"), r = { id: m.id, gone: false };
+      r.name = field(d, "薬の名前", m.name);
+      r.look = field(d, "見た目と量（白・丸　1 錠 など）", m.look);
+      r.times = field(d, "飲む時刻（空白で区切る。例: 6:00 14:00 22:00）", m.times.join(" "));
+      var del = add(d, "button", "この薬を外す");
+      del.type = "button";
+      del.onclick = function () { r.gone = true; box.removeChild(d); };
+      rows.push(r);
+      return d;
+    }
+    data.meds.forEach(row);
+    var more = add(box, "button", "薬を足す");
+    more.type = "button";
+    more.onclick = function () { box.insertBefore(row({ id: data.next++, name: "", look: "", times: [] }), more); };
+    var ph = field(box, "薬局の電話番号", data.phones.pharmacy), ni = field(box, "夜間の電話番号", data.phones.night);
+    var err = add(box, "div", "", "err"), ok = add(box, "button", "これで使ってみる");
+    ok.type = "button";
+    ok.onclick = function () {
+      var meds = [], bad = "";
+      rows.forEach(function (r) {
+        if (r.gone) return;
+        var t = parseTimes(r.times.value), name = r.name.value.trim();
+        if (!name) bad = bad || "名前の無い薬があります。";
+        else if (!t) bad = bad || "「" + name + "」の時刻が読めません。6:00 14:00 のように書いてください。";
+        else meds.push({ id: r.id, name: name, look: r.look.value.trim(), times: t });
+      });
+      if (!bad && !meds.length) bad = "薬を 1 つ以上入れてください。";
+      err.textContent = bad;
+      if (bad) return;
+      data.meds = meds;
+      data.phones = { pharmacy: ph.value.trim(), night: ni.value.trim() };
+      save();
+      box.hidden = true;
+      draw();
+      window.scrollTo(0, 0);
+    };
+    box.hidden = false;
+  }
+
+  $("prev").onclick = function () { shown = shiftDay(shown, -1); draw(); };
+  $("next").onclick = function () { shown = shiftDay(shown, 1); draw(); };
+  $("edit").onclick = openEditor;
+  $("erase").onclick = function () {
+    if (!confirm("入れた薬と記録を全部消します。元に戻せません。よいですか？")) return;
+    data = initial(); shown = dayKey(new Date()); $("editor").hidden = true; save(); draw();
+  };
+  function refresh() { // 日付が変わったら今日へ移す。前の日を見ている間は動かさない
+    var t = dayKey(new Date());
+    if (shown === current) shown = t;
+    current = t;
+    draw();
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
+  setInterval(refresh, 60000);
+  load();
+  draw();
+})(this);
+</script>
+</body>
+</html>
