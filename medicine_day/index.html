@@ -24,6 +24,7 @@ button.dose b{font-size:20px}
 button.dose span{display:block;font-size:15px;color:#555}
 button.dose.done{background:#dcefd9;border-color:#2e7d32}
 button.dose.done span{color:#1b5e20;font-weight:bold}
+button.dose.early{border-color:#bbb;color:#666}
 button.dose.unknown{background:#fff3cd;border-color:#9a6b00}
 button.dose.unknown span{color:#6b4a00;font-weight:bold}
 .warn{border:3px solid #b23a48;background:#fff;border-radius:10px;padding:12px 14px;margin:20px 0}
@@ -68,6 +69,7 @@ input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8p
 (function (root) {
   "use strict";
   var DAY_START = 4; // 朝 4 時までは前の日の分とする。夜中 0 時の薬を、寝る日の画面で押せるように
+  var EARLY_MINUTES = 60; // 予定よりこれ以上早く押したら、押し間違いでないか確かめる
   var LATE_MINUTES = 60; // 予定をこれだけ過ぎて記録が無ければ「分からない」と出す
 
   function two(n) { return (n < 10 ? "0" : "") + n; }
@@ -114,6 +116,11 @@ input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8p
     if (day > today) return "wait";
     return order(two(now.getHours()) + ":" + two(now.getMinutes())) >= order(time) + LATE_MINUTES ? "unknown" : "wait";
   }
+  function isEarly(day, time, now) {
+    var today = dayKey(now);
+    if (day !== today) return day > today;
+    return order(time) - order(two(now.getHours()) + ":" + two(now.getMinutes())) > EARLY_MINUTES;
+  }
   function initial() {
     return {
       next: 4,
@@ -126,7 +133,7 @@ input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8p
       taken: {}
     };
   }
-  var logic = { dayKey: dayKey, shiftDay: shiftDay, order: order, parseTimes: parseTimes, slotsOf: slotsOf, stateOf: stateOf, initial: initial };
+  var logic = { dayKey: dayKey, shiftDay: shiftDay, order: order, parseTimes: parseTimes, slotsOf: slotsOf, stateOf: stateOf, isEarly: isEarly, initial: initial };
   if (typeof document === "undefined") { root.logic = logic; return; }
 
   var KEY = "medicine_day_trial_v1";
@@ -160,6 +167,7 @@ input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8p
     } else {
       if (shown !== dayKey(new Date()) && !confirm("今日ではない日です。この日の分として印を付けますか？")) return;
       var now = new Date();
+      if (isEarly(shown, time, now) && !confirm(part(time) + " " + time.replace(/^0/, "") + " の薬です。まだその時刻ではありません。\n\n本当に、もう飲みましたか？\n押す場所を間違えたのなら、「キャンセル」を押してください。")) return;
       day[key] = (now.getMonth() + 1) + "/" + now.getDate() + " " + now.getHours() + ":" + two(now.getMinutes());
     }
     save();
@@ -176,11 +184,11 @@ input{font:inherit;width:100%;padding:8px;border:1px solid #888;border-radius:8p
       if (+slot.time.slice(0, 2) < DAY_START) add(h, "small", "　寝る日の分");
       slot.meds.forEach(function (m) {
         var got = record[m.id + "@" + slot.time], st = stateOf(got, shown, slot.time, now);
-        var b = add(s, "button", "", "dose " + st);
+        var b = add(s, "button", "", "dose " + (st === "wait" && isEarly(shown, slot.time, now) ? "early" : st));
         b.type = "button";
         add(b, "b", m.name);
         add(b, "span", m.look);
-        add(b, "span", st === "done" ? "✔ 飲んだ（" + got + " に押した）" : st === "unknown" ? "？ 記録なし。飲んだかどうか分からない" : "飲んだら押す");
+        add(b, "span", st === "done" ? "✔ 飲んだ（" + got + " に押した）" : st === "unknown" ? "？ 記録なし。飲んだかどうか分からない" : isEarly(shown, slot.time, now) ? "まだ先です" : "飲んだら押す");
         b.onclick = function () { press(m.id, slot.time); };
       });
     });
