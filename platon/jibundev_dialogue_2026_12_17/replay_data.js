@@ -968,5 +968,15 @@ window.PLATON_EVENTS = [
         "alt": "左右に並べた概念図。左の理想は、内側から世界モデル、LLint、Ghost（対内）、PLATON（対外）の同心円で、外部の情報処理主体は PLATON 経由、内部の情報処理主体は Ghost に直接つながる。右の現実は、Claude Code が世界モデルをそのまま読み、Ghost は伏せ字を当てた写しを読む。LLint と PLATON は、ほかの部品から呼ばれていない"
       }
     ]
+  },
+  {
+    "speaker": "（制作の記録。発言ではない）",
+    "text": "この PLATON インスタンスの作成に要した時間：約 58 分",
+    "images": [
+      {
+        "src": "media/time.svg",
+        "alt": "この PLATON インスタンスの作成に要した時間：約 58 分"
+      }
+    ]
   }
 ];
