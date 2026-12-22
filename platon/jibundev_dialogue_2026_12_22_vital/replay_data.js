@@ -876,7 +876,7 @@ window.PLATON_EVENTS = [
   },
   {
     "speaker": "山田喜三郎（08:38:38）",
-    "text": "スマホで見ました。\nとんでもなく「すごそう」な見た目になってます（笑）",
+    "text": "スマホで見ました。\nとんでもなく「すごそう」な見た目になってます（笑）\nVITAL — 心拍ライブ: https://vital.jibundev.starship.jp/live.html",
     "hold_ms": 1500,
     "audio": {
       "text": "media/voice_104_body.mp3"
