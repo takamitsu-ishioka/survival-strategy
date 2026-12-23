@@ -33,7 +33,7 @@
 | 言語 | C++（1990〜現在）、C#（2000 年代、2024〜）、TypeScript / Vue 3 / Nuxt（2023〜）、JavaScript / jQuery（2010〜）、PHP（2010〜）、Python（2023〜。2026 年春からは AI コーディングエージェントと協働して毎日）、bash、Java、C、Lisp |
 | クラウド | Azure（2023〜）: AI Service, Speech SDK ほか / AWS（2010〜2024）: EC2, RDS/Aurora, ELB, EFS, S3, CloudWatch, VPN |
 | OS | Linux（Amazon Linux, Ubuntu, Fedora）、FreeBSD、各種 UNIX、Windows / Windows Server |
-| DB | PostgreSQL（RDS/Aurora）、MySQL |
+| DB | PostgreSQL（RDS/Aurora）、MySQL、MongoDB |
 | 領域 | 自然言語処理、高スループットのサーバー・通信（SMPP, socket/pthread）、Web API・SPA、決済連携（PayPal サブスク）、LLM アプリケーション、音声入出力、カーネル内計測（SystemTap）、開発・運用基盤（3 系統のデプロイ、dry-run、差分表示） |
 | 役割 | 企画、概念設計、実装、テスト、運用、チームリーダー（辞書開発）、エンジニアの教育・指揮 |
 | 語学 | 英語（東京外国語大学 英米語学科卒。英日・日英機械翻訳に 17 年、日本語の形態素・構文解析に 9 年従事） |
