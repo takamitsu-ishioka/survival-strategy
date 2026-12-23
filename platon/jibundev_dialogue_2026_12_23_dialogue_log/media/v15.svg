@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="711" height="46" viewBox="0 0 711 46"><rect width="711" height="46" rx="8" fill="#1f2328"/><text x="12" y="28" font-family="monospace" font-size="15" fill="#e6edf3">{ "type": "command", "command": "prettier --write $FILE", "timeout": 30 }</text></svg>
